@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligne 1 Mandarin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<style>
+/* VOICE: brisk and playful, a commuter's daily game, short French copy.
+   IDEA: a Chinese metro line, each Zhangkai episode is a station you ride to.
+   PICTURE: the line map itself, red rail, stations, the next stop pulsing.
+   COLOUR and TYPE: metro red rail, signage-dark panel, jade for right, gold for XP; Barlow + Noto Sans SC.
+   LAYOUT: signage sidebar with stats and nav, map or lesson in the main pane; phone: top stats, bottom nav. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1215);--panel:light-dark(#f2f4f5,#171b1f);--ink:light-dark(#14181c,#eef1f3);
+  --mute:light-dark(#5b646d,#9ba5ae);--line:light-dark(#dfe3e6,#2a3036);--rail-off:light-dark(#d5dadf,#30363d);
+  --red:#d8262c;--red-ink:light-dark(#b51d22,#ff6266);--jade:light-dark(#00845f,#33d39f);--gold:#f2b705;
+  --ok-bg:light-dark(#e2f4ec,#12271f);--bad-bg:light-dark(#fde7e7,#2d1618);
+  --sign:#15191e;--sign-2:#20262c;--sign-ink:#f3f5f6;--sign-mute:#9aa4ad}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.cn{font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.side{background:var(--sign);color:var(--sign-ink);padding:22px 18px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.in-app .side{padding-top:46px}
+.drag{position:fixed;top:0;left:0;right:0;height:40px;z-index:5;display:none}
+.in-app .drag{display:block;app-region:drag;-webkit-app-region:drag}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .logo{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.brand span{font-size:13px;color:var(--sign-mute)}
+.stats{display:grid;gap:10px}
+.stat{background:var(--sign-2);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.stat svg{flex:none}
+.stat .v{font-size:22px;font-weight:800;line-height:1}
+.stat .l{font-size:13px;color:var(--sign-mute)}
+.meter{height:8px;border-radius:8px;background:#2f363d;overflow:hidden;margin-top:7px}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .4s}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--sign-ink);padding:11px 12px;border-radius:12px;font-weight:600;font-size:16px;text-align:left;min-height:44px}
+.nav button.on{background:var(--red);color:#fff}
+.nav button:hover:not(.on){background:var(--sign-2)}
+.nav .count{margin-left:auto;background:var(--gold);color:#1b1500;border-radius:999px;font-size:12px;font-weight:800;padding:2px 8px}
+.side .foot{margin-top:auto;font-size:13px;color:var(--sign-mute);display:grid;gap:10px}
+.install{border:1.5px solid var(--sign-mute);background:transparent;color:var(--sign-ink);border-radius:12px;padding:10px 12px;font-weight:700;min-height:44px}
+.install:hover{border-color:var(--sign-ink)}
+main{padding:clamp(20px,3.5vw,44px) clamp(16px,4vw,56px) 60px;max-width:960px;width:100%}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;padding:14px 16px;gap:12px}
+  .in-app .side{padding-top:44px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{padding:9px 10px;gap:8px}.stat svg{width:22px;height:22px}.stat .v{font-size:18px}.stat .l{font-size:12px}
+  .nav{position:fixed;bottom:0;left:0;right:0;z-index:20;grid-template-columns:repeat(5,1fr);background:var(--sign);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+  .nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 4px;justify-content:center;text-align:center;position:relative}
+  .nav .count{position:absolute;top:2px;right:10%;margin:0}
+  .side .foot{display:none}
+  main{padding-bottom:110px}
+}
+</style>
+<div class="drag" aria-hidden="true"></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#d8262c"/><circle cx="22" cy="22" r="13" fill="none" stroke="#fff" stroke-width="3.5"/><text x="22" y="29" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Noto Sans SC, PingFang SC, sans-serif">中</text></svg>
+      <div><b>Ligne 1</b><span>Mandarin avec Zhangkai</span></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot" id="foot"></div>
+  </aside>
+  <main id="main"><p style="color:var(--mute)">Chargement de la ligne…</p></main>
+</div>
+
+<style>
+.h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px;font-size:17px}
+.next{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--panel);border-radius:18px;padding:16px 18px;margin-bottom:26px}
+.next .t{flex:1 1 220px}
+.next .t small{display:block;color:var(--mute);font-size:14px}
+.next .t b{font-size:19px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:700;font-size:16px;min-height:46px;background:var(--panel);color:var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.jade{background:var(--jade);color:light-dark(#fff,#04140e)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.map{display:grid}
+.stn{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:50%;width:10px;transform:translateX(-50%);top:0;bottom:0;background:var(--rc,var(--rail-off))}
+.stn:first-child .rail::before{top:50%}
+.stn:last-child .rail::before{bottom:50%}
+.dot{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:6px solid var(--rail-off)}
+.stn.open .dot{border-color:var(--red)}
+.stn.done .dot{background:var(--red);border-color:var(--red)}
+.stn.done .dot::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.stn.cur .dot{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(216,38,44,.55)}100%{box-shadow:0 0 0 16px rgba(216,38,44,0)}}
+.card{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:7px 0}
+.card:hover:not(:disabled){border-color:var(--red)}
+.card:disabled{cursor:default;opacity:.55}
+.epn{flex:none;width:46px;height:46px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.stn.lock .epn{background:var(--rail-off);color:var(--mute)}
+.card .tx{flex:1;display:flex;flex-direction:column}
+.card .zh{font-size:22px;font-weight:700;line-height:1.2}
+.card .fr{color:var(--mute);font-size:15px}
+.segs{display:flex;gap:4px;margin-top:8px}
+.segs i{width:22px;height:6px;border-radius:4px;background:var(--rail-off)}
+.segs i.on{background:var(--jade)}
+.tag{flex:none;font-size:13px;font-weight:700;color:var(--mute)}
+.tag.go{color:var(--red-ink)}
+@media (max-width:600px){.stn{grid-template-columns:40px minmax(0,1fr);gap:8px}.dot{width:24px;height:24px;border-width:5px}.rail::before{width:8px}.card{padding:12px;gap:12px}.epn{width:38px;height:38px;font-size:15px}.card .zh{font-size:19px}.tag{display:none}}
+</style>
+
+<style>
+.back{border:0;background:transparent;color:var(--mute);font-weight:700;padding:8px 0;margin-bottom:10px;min-height:44px}
+.hero{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.hero .sign{background:var(--sign);color:var(--sign-ink);border-radius:18px;padding:18px 22px;border-top:8px solid var(--red);flex:1 1 300px}
+.hero .sign .k{font-size:14px;color:var(--sign-mute);font-weight:700}
+.hero .sign .zh{font-size:clamp(34px,5vw,48px);font-weight:700;line-height:1.1;margin:4px 0}
+.hero .sign .fr{font-size:18px}
+.watch{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:14px;min-height:46px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.tile{background:var(--panel);border:0;border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:128px}
+.tile b{font-size:18px}
+.tile small{color:var(--mute);font-size:14px}
+.tile .st{margin-top:auto;font-weight:700;font-size:14px;color:var(--red-ink)}
+.tile.done .st{color:var(--jade)}
+.tile:disabled{opacity:.5;cursor:default}
+.tile:hover:not(:disabled){outline:2px solid var(--red)}
+h2{font-size:22px;margin:0 0 12px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.word{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:1.5px solid var(--line);border-radius:16px;padding:18px 10px 12px;background:var(--bg);width:100%;min-height:158px}
+.word:hover{border-color:var(--red)}
+.word .z{font-size:30px;font-weight:700;line-height:1.2}
+.word .z.long{font-size:21px}
+.word .p{color:var(--red-ink);font-size:15px;font-weight:600;margin-top:4px}
+.word .f{color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
+.lv{margin-top:auto;padding-top:12px;display:flex;gap:3px}
+.lv i{width:16px;height:5px;border-radius:3px;background:var(--rail-off)}
+.lv i.on{background:var(--jade)}
+@media (max-width:600px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.lesson{max-width:720px;margin:0 auto;min-height:calc(100vh - 120px);display:flex;flex-direction:column}
+.ltop{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+.x{border:0;background:var(--panel);width:44px;height:44px;border-radius:12px;font-size:22px;line-height:1;flex:none}
+.track{flex:1;height:14px;border-radius:10px;background:var(--panel);overflow:hidden}
+.track i{display:block;height:100%;background:var(--red);border-radius:10px;transition:width .35s}
+.combo{flex:none;font-weight:800;color:#1b1500;background:var(--gold);border-radius:999px;padding:4px 12px;font-size:14px}
+.combo.off{visibility:hidden}
+.ask{font-size:15px;font-weight:700;color:var(--mute);margin:0 0 12px}
+.prompt{background:var(--sign);color:var(--sign-ink);border-radius:20px;padding:26px 20px;text-align:center;margin-bottom:18px}
+.prompt .zh{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1.15}
+.prompt .zh.long{font-size:clamp(28px,5.5vw,40px)}
+.prompt .py{color:var(--gold);font-size:19px;margin-top:6px}
+.prompt .fr{font-size:clamp(22px,3.5vw,28px);font-weight:700}
+.prompt .mean{font-size:clamp(22px,3.4vw,27px);font-weight:700;margin:14px auto 0;padding-top:14px;border-top:1px solid #303740;max-width:460px}
+.exbox{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:14px 16px;margin:-4px 0 18px}
+.exbox .t{flex:1}
+.exbox small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.exbox .cn{display:block;font-size:21px;font-weight:700}
+.exbox .py{display:block;color:var(--red-ink);font-size:15px;font-weight:600}
+.exbox .fr{display:block;color:var(--mute);font-size:15px}
+.exbox .spk{flex:none;width:44px;height:44px;background:var(--sign)}
+.ttsstop{position:fixed;left:18px;bottom:18px;z-index:31;border:0;background:var(--sign);color:var(--sign-ink);border-radius:999px;padding:10px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:860px){.ttsstop{bottom:86px}}
+select{font:inherit;font-size:15px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);max-width:240px}
+.spk{border:0;background:var(--red);color:#fff;border-radius:50%;width:84px;height:84px;display:inline-grid;place-items:center}
+.spk.sm{width:44px;height:44px;margin-top:12px;background:#2d343b}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;padding:14px 16px;text-align:left;font-size:17px;min-height:56px;display:flex;gap:12px;align-items:center}
+.opt .n{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);font-size:13px;display:grid;place-items:center;color:var(--mute)}
+.opt .cn{font-size:22px;font-weight:700}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt.right{border-color:var(--jade);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--red);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.typein{width:100%;font:inherit;font-size:20px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.typein:focus{outline:none;border-color:var(--red)}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pairs .col{display:grid;gap:10px;align-content:start}
+.pair{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;padding:12px;min-height:56px;font-size:16px}
+.pair.cn{font-size:22px;font-weight:700}
+.pair.sel{border-color:var(--gold);background:light-dark(#fff7dc,#2a2410)}
+.pair.gone{visibility:hidden}
+.pair.err{border-color:var(--red);background:var(--bad-bg)}
+.lfoot{margin-top:auto;padding-top:22px}
+.fb{border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fb.ok{background:var(--ok-bg)}.fb.no{background:var(--bad-bg)}
+.fb .t{flex:1 1 220px}
+.fb .t b{display:block;font-size:18px}
+.fb.ok .t b{color:var(--jade)}.fb.no .t b{color:var(--red-ink)}
+.fb .t .cn{font-weight:700}
+.lfoot .btn{min-width:160px}
+</style>
+
+<style>
+.end{max-width:620px;margin:40px auto 0;text-align:center}
+.stamp{width:170px;height:170px;margin:0 auto 18px;border:8px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:64px;font-weight:700;transform:rotate(-12deg);animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampIn{from{transform:rotate(-30deg) scale(1.8);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.kpi{background:var(--panel);border-radius:16px;padding:14px 8px}
+.kpi b{display:block;font-size:clamp(24px,4vw,32px);font-weight:800}
+.kpi span{font-size:14px;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{background:var(--panel);border-radius:16px;padding:16px;text-align:center}
+.medal{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:700;background:var(--rail-off);color:var(--mute)}
+.bdg.got .medal{background:var(--gold);color:#3a2a00;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.bdg b{display:block;font-size:16px}
+.bdg small{color:var(--mute);font-size:13px;display:block;line-height:1.3}
+.rows{display:grid;gap:12px;max-width:620px}
+.row{background:var(--panel);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row .t{flex:1 1 220px}
+.row .t small{display:block;color:var(--mute);font-size:14px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 12px;font-weight:700;min-height:40px}
+.seg button.on{background:var(--red);color:#fff}
+input[type=range]{accent-color:var(--red);width:160px}
+.toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:30}
+.toast{background:var(--sign);color:var(--sign-ink);border-left:6px solid var(--gold);border-radius:14px;padding:12px 16px;min-width:240px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .3s ease-out}
+.toast b{display:block}.toast span{font-size:14px;color:var(--sign-mute)}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+@media (max-width:860px){.toasts{bottom:86px;left:16px;right:16px}}
+.chat{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px}
+.msg.bot{align-self:flex-start;background:var(--sign);color:var(--sign-ink);border-bottom-left-radius:4px}
+.msg.bot .z{font-size:22px;font-weight:700;line-height:1.35}
+.msg.bot .p{color:var(--gold);font-size:15px}
+.msg.bot .f{margin-top:6px;font-size:15px;color:var(--sign-mute)}
+.msg.bot .r{display:flex;gap:6px;margin-top:8px}
+.mini{border:0;background:#2d343b;color:var(--sign-ink);border-radius:8px;padding:6px 10px;font-size:13px;min-height:32px}
+.msg.me{align-self:flex-end;background:var(--panel);border-bottom-right-radius:4px;overflow-wrap:anywhere}
+.fix{align-self:flex-end;max-width:86%;font-size:15px;padding:9px 12px;border-radius:12px;background:var(--bad-bg)}
+.fix b{color:var(--red-ink)}
+.fix.ok{background:var(--ok-bg);color:var(--jade);font-weight:700}
+.compose{display:flex;gap:8px}
+.compose input{flex:1;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.compose input:focus{outline:none;border-color:var(--red)}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<style>
+.lvls{display:grid;gap:14px}
+.tdots{flex:1;display:flex;gap:4px}
+.tdots i{flex:1;height:10px;border-radius:6px;background:var(--panel)}
+.tdots i.cur{background:var(--rail-off)}
+.tdots i.tk{background:var(--jade)}.tdots i.tr{background:var(--gold)}.tdots i.tx{background:var(--red)}
+.tricard{padding:46px 20px}
+.tricard .zh{font-size:clamp(64px,13vw,104px)}
+.tricard .zh.long{font-size:clamp(40px,8vw,64px)}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.rate{border:2px solid var(--line);border-bottom-width:5px;background:var(--bg);border-radius:18px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:16px;min-height:110px;position:relative}
+.rate small{position:absolute;top:8px;right:10px;color:var(--mute);font-size:12px;font-weight:600}
+.rate.rk{color:var(--jade)}.rate.rr{color:light-dark(#9a6b00,var(--gold))}.rate.rx{color:var(--red-ink)}
+.rate.rk:hover{border-color:var(--jade);background:var(--ok-bg)}.rate.rr:hover{border-color:var(--gold);background:light-dark(#fff7dc,#2a2410)}.rate.rx:hover{border-color:var(--red);background:var(--bad-bg)}
+.rate span{color:var(--ink)}
+.fb .t b svg{vertical-align:-6px}
+.tcount{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-top:10px}
+.tcount span{display:inline-flex;align-items:center;gap:4px}
+.tcount svg,.frow .st svg{width:18px;height:18px}
+.tk{color:var(--jade)}.tr{color:light-dark(#9a6b00,var(--gold))}.tx{color:var(--red-ink)}
+.frow .st{display:grid;place-items:center}.frow .st.tk{color:var(--jade)}.frow .st.tr{color:light-dark(#9a6b00,var(--gold))}.frow .st.tx{color:var(--red-ink)}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.pack{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;font-weight:700;font-size:14px;min-height:44px}
+.pack span{font-weight:500;color:var(--mute);font-size:12px}
+.pack.on{background:var(--jade);border-color:var(--jade);color:light-dark(#fff,#04140e)}
+.pack.on span{color:inherit;opacity:.8}
+.pack:hover{border-color:var(--red)}
+.flist{display:grid;gap:4px}
+.frow{display:grid;grid-template-columns:44px 90px minmax(0,140px) minmax(0,1fr) 22px;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:9px 6px;min-height:44px}
+.frow:hover{background:var(--panel)}
+.frow .rk{color:var(--mute);font-size:13px;text-align:right}
+.frow .z{font-size:21px;font-weight:700}
+.frow .p{color:var(--red-ink);font-weight:600;font-size:15px}
+.frow .f{color:var(--mute);font-size:15px}
+.frow .dot{width:10px;height:10px;border-radius:50%;background:var(--rail-off)}
+.frow.known .dot{background:var(--jade)}
+@media (max-width:600px){.frow{grid-template-columns:34px 64px minmax(0,1fr) 20px;gap:8px}.frow .p{grid-column:3}.frow .f{grid-column:2/4;grid-row:2;font-size:14px}.frow .st{grid-column:4;grid-row:1}.rate{min-height:96px;font-size:14px}}
+.lvl{background:var(--panel);border-radius:18px;padding:18px}
+.lh{display:flex;gap:14px;align-items:center}
+.lh .big{width:52px;height:52px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;flex:none}
+.lh b{font-size:22px;display:block;line-height:1.1}.lh small{color:var(--mute);font-size:14px}
+.meter2{height:10px;border-radius:8px;background:var(--rail-off);overflow:hidden;margin:14px 0 6px}
+.meter2 i{display:block;height:100%;background:var(--jade);border-radius:8px}
+.lmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.lbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.opt.picked{border-color:var(--gold);background:light-dark(#fff7dc,#2a2410)}
+.secl{display:inline-block;background:var(--sign);color:var(--sign-ink);border-radius:6px;padding:1px 8px;margin-right:6px;font-size:13px}
+.xq{font-size:22px;font-weight:700;margin:0 0 4px}
+.xqp{color:var(--red-ink);margin:0 0 14px;font-size:15px}
+.reading{background:var(--panel);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.reading .cn{font-size:21px;line-height:1.7;margin:0}
+.line{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:20px;font-weight:700;min-height:48px}
+.chip.on{border-color:var(--gold);background:light-dark(#fff7dc,#2a2410)}
+.chip:disabled{opacity:.25}
+.revs{display:grid;gap:10px}
+.rev{background:var(--panel);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.rev small{color:var(--mute);font-weight:700}
+.rev .cn{font-size:18px}
+.rg{color:var(--jade);font-weight:600}.rb{color:var(--red-ink)}
+</style>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<button class="ttsstop" id="ttsStop" hidden>Arrêter la voix</button>
+
+<script>
+{
+/* ---------- Données : 13 épisodes de la playlist débutant de Zhangkai Chinese ---------- */
+const EPS = [
+ {id:"ep01",yt:"U4h59nMjb0A",zh:"我的早上",fr:"Ma routine du matin",min:10},
+ {id:"ep02",yt:"8SAeIgsy1WQ",zh:"做早餐",fr:"Préparer le petit-déjeuner",min:9},
+ {id:"ep03",yt:"AYku4CAahbY",zh:"我的家",fr:"Visite de la maison",min:19},
+ {id:"ep04",yt:"GgXaTa4k_QU",zh:"去超市",fr:"Faire les courses",min:14},
+ {id:"ep05",yt:"bJYJuI-99MQ",zh:"做家务",fr:"Faire le ménage",min:11},
+ {id:"ep06",yt:"lqYqWWA5l6g",zh:"我的车",fr:"Ma nouvelle voiture",min:12},
+ {id:"ep07",yt:"Oa82OB9dt3c",zh:"做中餐",fr:"Cuisiner chinois",min:13},
+ {id:"ep08",yt:"hISjfYwCnYY",zh:"穿衣服",fr:"Les vêtements",min:16},
+ {id:"ep09",yt:"1Zh9-AVACAI",zh:"我的一天",fr:"Ma journée et l’heure",min:20},
+ {id:"ep10",yt:"ILUqXpKAukc",zh:"身体",fr:"Les parties du corps",min:12},
+ {id:"ep11",yt:"3kpX7qnmoWQ",zh:"水果",fr:"Les fruits",min:18},
+ {id:"ep12",yt:"nQ8KqkVIb1k",zh:"数一数",fr:"Nombres et classificateurs",min:14},
+ {id:"ep13",yt:"R7AdgbFZIzg",zh:"颜色和形状",fr:"Couleurs et formes",min:18}
+];
+const RAW = {
+ep01:[["床","chuáng","lit","这是我的床。","zhè shì wǒ de chuáng.","Voici mon lit."],["躺在床上","tǎng zài chuáng shang","être allongé dans le lit","我现在躺在床上。","wǒ xiànzài tǎng zài chuáng shang.","Je suis allongé dans mon lit."],["起床","qǐchuáng","se lever","我刚刚起床。","wǒ gānggāng qǐchuáng.","Je viens de me lever."],["刚刚","gānggāng","à l’instant, venir de"],["一般","yìbān","d’habitude","一般我起床的时候，会把窗帘拉开。","yìbān wǒ qǐchuáng de shíhou, huì bǎ chuānglián lākāi.","D’habitude, quand je me lève, j’ouvre les rideaux."],["窗帘","chuānglián","rideau"],["拉开","lākāi","ouvrir (en tirant)","拉开窗帘。","lākāi chuānglián.","Ouvre les rideaux."],["窗户","chuānghu","fenêtre"],["打开","dǎkāi","ouvrir, allumer","打开窗户。","dǎkāi chuānghu.","Ouvre la fenêtre."],["关上","guānshang","fermer","关上水龙头。","guānshang shuǐlóngtóu.","Ferme le robinet."],["卫生间","wèishēngjiān","salle de bain"],["洗澡","xǐzǎo","se doucher"],["刷牙","shuāyá","se brosser les dents","我用牙刷刷牙。","wǒ yòng yáshuā shuāyá.","Je me brosse les dents avec ma brosse à dents."],["牙刷","yáshuā","brosse à dents"],["牙膏","yágāo","dentifrice"],["洗脸","xǐliǎn","se laver le visage","刷完牙以后，我会洗脸。","shuā wán yá yǐhòu, wǒ huì xǐliǎn.","Après m’être brossé les dents, je me lave le visage."],["水龙头","shuǐlóngtóu","robinet","水龙头里的水是冷的。","shuǐlóngtóu lǐ de shuǐ shì lěng de.","L’eau du robinet est froide."],["渴","kě","avoir soif","我很渴，我想喝水。","wǒ hěn kě, wǒ xiǎng hē shuǐ.","J’ai très soif, je veux boire de l’eau."],["杯子","bēizi","verre, tasse","我的杯子在哪里？","wǒ de bēizi zài nǎlǐ?","Où est mon verre ?"],["厨房","chúfáng","cuisine","我的杯子在厨房里。","wǒ de bēizi zài chúfáng lǐ.","Mon verre est dans la cuisine."],["热水","rèshuǐ","eau chaude"],["烫","tàng","brûlant","有点烫。","yǒudiǎn tàng.","C’est un peu brûlant."],["桌子","zhuōzi","table","我把杯子放在桌子上。","wǒ bǎ bēizi fàng zài zhuōzi shang.","Je pose le verre sur la table."],["上面 / 下面","shàngmian / xiàmian","dessus / dessous"],["手机","shǒujī","téléphone portable"],["沙发","shāfā","canapé","我坐在沙发上看手机。","wǒ zuò zài shāfā shang kàn shǒujī.","Je suis assis sur le canapé et je regarde mon téléphone."],["眼睛","yǎnjing","yeux"],["眼镜","yǎnjìng","lunettes"],["饿","è","avoir faim","我有一点饿了。","wǒ yǒu yìdiǎn è le.","J’ai un peu faim."],["早餐","zǎocān","petit-déjeuner","现在我要去做早餐。","xiànzài wǒ yào qù zuò zǎocān.","Maintenant je vais préparer le petit-déjeuner."]],
+ep02:[["冰箱","bīngxiāng","réfrigérateur","我打开冰箱。","wǒ dǎkāi bīngxiāng.","J’ouvre le frigo."],["鸡蛋","jīdàn","œuf","我要煎两个鸡蛋。","wǒ yào jiān liǎng ge jīdàn.","Je vais faire cuire deux œufs."],["鸡肉","jīròu","poulet (viande)"],["番茄 / 西红柿","fānqié / xīhóngshì","tomate"],["生菜","shēngcài","laitue","把生菜洗一下。","bǎ shēngcài xǐ yíxià.","Rince un peu la laitue."],["牛奶","niúnǎi","lait"],["面包","miànbāo","pain"],["三明治","sānmíngzhì","sandwich","今天早餐我做三明治。","jīntiān zǎocān wǒ zuò sānmíngzhì.","Ce matin, je fais un sandwich au petit-déj."],["快递","kuàidì","colis","我的快递到了。","wǒ de kuàidì dào le.","Mon colis est arrivé."],["网上购买","wǎngshàng gòumǎi","acheter en ligne"],["拆开","chāikāi","déballer, ouvrir (un paquet)","用剪刀拆开盒子。","yòng jiǎndāo chāikāi hézi.","Ouvre la boîte avec des ciseaux."],["剪刀","jiǎndāo","ciseaux"],["盒子","hézi","boîte"],["一盒","yì hé","une boîte de","一盒鸡蛋","yì hé jīdàn","une boîte d’œufs"],["拿","ná","prendre (en main)","从冰箱里拿出来。","cóng bīngxiāng lǐ ná chūlái.","Le sortir du frigo."],["锅","guō","poêle, casserole"],["油","yóu","huile","在锅里倒一点油。","zài guō lǐ dào yìdiǎn yóu.","Verse un peu d’huile dans la poêle."],["盐","yán","sel"],["开火","kāihuǒ","allumer le feu"],["敲","qiāo","casser (en tapant)","敲一个鸡蛋。","qiāo yí ge jīdàn.","Casse un œuf."],["煎","jiān","faire cuire à la poêle"],["熟","shú","cuit","鸡蛋熟了。","jīdàn shú le.","L’œuf est cuit."],["盘子","pánzi","assiette"],["案板","ànbǎn","planche à découper"],["垃圾桶","lājītǒng","poubelle","把壳扔到垃圾桶里。","bǎ ké rēng dào lājītǒng lǐ.","Jette la coquille à la poubelle."],["筷子","kuàizi","baguettes","一双筷子","yì shuāng kuàizi","une paire de baguettes"],["小心","xiǎoxīn","attention, faire attention"],["干净","gānjìng","propre"],["准备","zhǔnbèi","préparer"]],
+ep03:[["家","jiā","maison, chez soi","欢迎来我家！","huānyíng lái wǒ jiā!","Bienvenue chez moi !"],["客厅","kètīng","salon","客厅是最大的房间。","kètīng shì zuì dà de fángjiān.","Le salon est la plus grande pièce."],["房间","fángjiān","pièce, chambre"],["卧室","wòshì","chambre à coucher","卧室是睡觉的地方。","wòshì shì shuìjiào de dìfang.","La chambre, c’est l’endroit où on dort."],["书房","shūfáng","bureau (pièce)"],["阳台","yángtái","balcon"],["门","mén","porte","开门","kāi mén","ouvrir la porte"],["灯","dēng","lampe, lumière","关灯以后，房间很暗。","guān dēng yǐhòu, fángjiān hěn àn.","Une fois la lumière éteinte, la pièce est sombre."],["开关","kāiguān","interrupteur"],["暗","àn","sombre"],["椅子","yǐzi","chaise"],["凳子","dèngzi","tabouret"],["柜子","guìzi","placard, meuble"],["镜子","jìngzi","miroir"],["电视","diànshì","télévision"],["电脑","diànnǎo","ordinateur"],["马桶","mǎtǒng","toilettes (cuvette)"],["淋浴","línyù","douche"],["洗衣机","xǐyījī","machine à laver"],["烤箱","kǎoxiāng","four"],["墙","qiáng","mur","墙上有一幅画。","qiáng shang yǒu yì fú huà.","Il y a un tableau au mur."],["地板","dìbǎn","sol, parquet"],["毛毯","máotǎn","couverture, plaid"],["左边 / 右边","zuǒbian / yòubian","à gauche / à droite","电视在沙发的右边。","diànshì zài shāfā de yòubian.","La télé est à droite du canapé."],["旁边","pángbiān","à côté","猫在我旁边。","māo zài wǒ pángbiān.","Le chat est à côté de moi."],["近 / 远","jìn / yuǎn","près / loin"],["吃饭","chīfàn","manger, prendre un repas","我们在餐桌吃饭。","wǒmen zài cānzhuō chīfàn.","On mange à table."],["午餐 / 晚餐","wǔcān / wǎncān","déjeuner / dîner"]],
+ep04:[["超市","chāoshì","supermarché","我们去超市买东西。","wǒmen qù chāoshì mǎi dōngxi.","On va faire les courses au supermarché."],["购物车","gòuwùchē","caddie"],["买 / 卖","mǎi / mài","acheter / vendre"],["东西","dōngxi","chose, truc"],["便宜","piányi","pas cher","这个很便宜。","zhège hěn piányi.","Celui-ci est très bon marché."],["贵","guì","cher"],["块","kuài","yuan (à l’oral)","九块九","jiǔ kuài jiǔ","9,90 yuans"],["毛","máo","dix centimes (de yuan)"],["打折","dǎzhé","faire une promo","今天打八折。","jīntiān dǎ bā zhé.","Aujourd’hui, c’est -20 %."],["水果","shuǐguǒ","fruit"],["葡萄","pútao","raisin"],["西瓜","xīguā","pastèque"],["香蕉","xiāngjiāo","banane"],["石榴","shíliu","grenade"],["蔬菜","shūcài","légumes"],["酸奶","suānnǎi","yaourt"],["香肠","xiāngcháng","saucisse"],["薯条","shǔtiáo","frites"],["饺子","jiǎozi","raviolis chinois"],["冷冻","lěngdòng","surgelé"],["一斤","yì jīn","une livre (500 g)","葡萄多少钱一斤？","pútao duōshao qián yì jīn?","Combien coûte le raisin la livre ?"],["工作人员","gōngzuò rényuán","employé (du magasin)"],["请问","qǐngwèn","excusez-moi (pour demander)","请问，酸奶在哪里？","qǐngwèn, suānnǎi zài nǎlǐ?","Excusez-moi, où est le yaourt ?"],["找","zhǎo","chercher"],["收银台","shōuyíntái","caisse"],["结账","jiézhàng","payer, passer en caisse"],["扫码","sǎomǎ","scanner le QR code","扫码支付","sǎomǎ zhīfù","payer en scannant le QR code"],["袋子","dàizi","sac"]],
+ep05:[["家务","jiāwù","tâches ménagères","今天我要做家务。","jīntiān wǒ yào zuò jiāwù.","Aujourd’hui je fais le ménage."],["打扫","dǎsǎo","nettoyer, faire le ménage"],["扫地","sǎodì","balayer"],["扫帚","sàozhou","balai"],["拖地","tuōdì","passer la serpillière"],["吸尘器","xīchénqì","aspirateur","我用吸尘器吸地板。","wǒ yòng xīchénqì xī dìbǎn.","Je passe l’aspirateur sur le sol."],["灰尘","huīchén","poussière"],["擦","cā","essuyer","擦桌子","cā zhuōzi","essuyer la table"],["抹布","mābù","chiffon"],["洗碗","xǐwǎn","faire la vaisselle"],["碗","wǎn","bol"],["洗洁精","xǐjiéjīng","liquide vaisselle"],["水池","shuǐchí","évier"],["围裙","wéiqún","tablier"],["手套","shǒutào","gants"],["戴上","dàishang","mettre (gants, chapeau)","戴上手套。","dàishang shǒutào.","Mets les gants."],["脱掉","tuōdiào","enlever"],["垃圾","lājī","ordures, déchets"],["倒垃圾","dào lājī","sortir les poubelles"],["脏","zāng","sale","这个杯子是脏的。","zhège bēizi shì zāng de.","Ce verre est sale."],["洗衣服","xǐ yīfu","laver le linge"],["叠","dié","plier","把衣服叠起来。","bǎ yīfu dié qǐlái.","Plie les vêtements."],["按","àn","appuyer","按这个按钮。","àn zhège ànniǔ.","Appuie sur ce bouton."],["按钮","ànniǔ","bouton (d’appareil)"],["出汗","chūhàn","transpirer"],["宠物","chǒngwù","animal de compagnie"],["然后","ránhòu","ensuite","先扫地，然后拖地。","xiān sǎodì, ránhòu tuōdì.","D’abord balayer, ensuite la serpillière."]],
+ep06:[["车","chē","voiture","这是我的新车。","zhè shì wǒ de xīn chē.","Voici ma nouvelle voiture."],["开车","kāichē","conduire"],["停车场","tíngchēchǎng","parking"],["车位","chēwèi","place de parking"],["电梯","diàntī","ascenseur"],["地下室","dìxiàshì","sous-sol"],["钥匙","yàoshi","clé"],["换鞋","huàn xié","changer de chaussures"],["拖鞋","tuōxié","chaussons, tongs"],["上车","shàngchē","monter en voiture"],["座位","zuòwèi","siège, place"],["安全带","ānquándài","ceinture de sécurité","上车以后，系好安全带。","shàngchē yǐhòu, jì hǎo ānquándài.","Une fois en voiture, attache ta ceinture."],["系","jì","attacher, nouer"],["方向盘","fāngxiàngpán","volant"],["刹车","shāchē","frein, freiner"],["空调","kōngtiáo","climatisation","打开空调，很凉快。","dǎkāi kōngtiáo, hěn liángkuai.","J’allume la clim, c’est bien frais."],["凉快","liángkuai","frais (agréable)"],["温度","wēndù","température"],["音乐","yīnyuè","musique","开车的时候我喜欢听音乐。","kāichē de shíhou wǒ xǐhuan tīng yīnyuè.","Quand je conduis, j’aime écouter de la musique."],["导航","dǎoháng","GPS, navigation"],["屏幕","píngmù","écran"],["后视镜","hòushìjìng","rétroviseur"],["后备箱","hòubèixiāng","coffre"],["电车","diànchē","voiture électrique"],["电池","diànchí","batterie"],["公里","gōnglǐ","kilomètre"],["出发","chūfā","partir, se mettre en route","我们出发吧！","wǒmen chūfā ba!","Allez, on part !"],["安全","ānquán","sécurité, sûr"],["千万不要","qiānwàn bú yào","surtout ne pas","千万不要开太快。","qiānwàn bú yào kāi tài kuài.","Surtout ne roule pas trop vite."]],
+ep07:[["做饭","zuòfàn","cuisiner","今天我做中餐。","jīntiān wǒ zuò zhōngcān.","Aujourd’hui je cuisine chinois."],["中餐","zhōngcān","cuisine chinoise"],["菜","cài","plat, légume"],["辣","là","épicé, piquant","这个菜很辣。","zhège cài hěn là.","Ce plat est très épicé."],["辣椒","làjiāo","piment"],["牛肉","niúròu","bœuf"],["猪肉","zhūròu","porc"],["土豆","tǔdòu","pomme de terre"],["豆芽","dòuyá","pousses de soja"],["葱","cōng","ciboule, oignon vert"],["米饭","mǐfàn","riz (cuit)"],["切","qiē","couper","把土豆切成丝。","bǎ tǔdòu qiē chéng sī.","Coupe les pommes de terre en julienne."],["刀","dāo","couteau"],["炒","chǎo","faire sauter (au wok)","炒豆芽","chǎo dòuyá","pousses de soja sautées"],["煮","zhǔ","faire bouillir"],["平底锅","píngdǐguō","poêle"],["酱油","jiàngyóu","sauce soja"],["蚝油","háoyóu","sauce d’huître"],["调料","tiáoliào","assaisonnements"],["加","jiā","ajouter","加一点酱油。","jiā yìdiǎn jiàngyóu.","Ajoute un peu de sauce soja."],["倒","dào","verser"],["盛","chéng","servir (dans un bol)","盛一碗米饭。","chéng yì wǎn mǐfàn.","Sers un bol de riz."],["勺子","sháozi","cuillère"],["抽屉","chōuti","tiroir"],["微波炉","wēibōlú","micro-ondes"],["简单","jiǎndān","simple"],["好吃","hǎochī","bon (à manger)","非常好吃！","fēicháng hǎochī!","C’est délicieux !"],["熟了","shú le","c’est cuit"]],
+ep08:[["衣服","yīfu","vêtements"],["穿","chuān","porter, mettre (vêtements)","今天穿什么？","jīntiān chuān shénme?","Qu’est-ce que je mets aujourd’hui ?"],["衣柜","yīguì","armoire"],["衣架","yījià","cintre"],["衬衫","chènshān","chemise"],["外套","wàitào","manteau, veste","外面很冷，穿上外套。","wàimian hěn lěng, chuānshang wàitào.","Il fait froid dehors, mets ton manteau."],["长裤","chángkù","pantalon"],["短裤","duǎnkù","short"],["裙子","qúnzi","jupe"],["连衣裙","liányīqún","robe"],["睡衣","shuìyī","pyjama"],["袜子","wàzi","chaussettes","一双袜子","yì shuāng wàzi","une paire de chaussettes"],["鞋子","xiézi","chaussures"],["帽子","màozi","chapeau, bonnet"],["扣子","kòuzi","bouton (de vêtement)","扣上扣子","kòushang kòuzi","boutonner"],["拉链","lāliàn","fermeture éclair"],["口袋","kǒudai","poche"],["袖子","xiùzi","manche","长袖 / 短袖","chángxiù / duǎnxiù","manches longues / courtes"],["长 / 短","cháng / duǎn","long / court"],["宽松","kuānsōng","ample"],["软","ruǎn","doux, souple"],["舒服","shūfu","confortable","这件衬衫很舒服。","zhè jiàn chènshān hěn shūfu.","Cette chemise est très confortable."],["颜色","yánsè","couleur","你喜欢什么颜色？","nǐ xǐhuan shénme yánsè?","Quelle couleur aimes-tu ?"],["黑色 / 白色","hēisè / báisè","noir / blanc"],["灰色 / 蓝色","huīsè / lánsè","gris / bleu"],["天气","tiānqì","le temps (météo)"],["暖和","nuǎnhuo","chaud (agréable)"],["换衣服","huàn yīfu","se changer"],["适合","shìhé","convenir, aller bien","这件外套适合冬天。","zhè jiàn wàitào shìhé dōngtiān.","Ce manteau convient pour l’hiver."]],
+ep09:[["时间","shíjiān","temps, heure"],["点","diǎn","heure (à l’horloge)","我早上七点起床。","wǒ zǎoshang qī diǎn qǐchuáng.","Je me lève à 7 h du matin."],["分钟","fēnzhōng","minute"],["半","bàn","demi","八点半","bā diǎn bàn","8 h 30"],["小时","xiǎoshí","heure (durée)","我工作八个小时。","wǒ gōngzuò bā ge xiǎoshí.","Je travaille huit heures."],["早上","zǎoshang","le matin (tôt)"],["上午","shàngwǔ","la matinée"],["中午","zhōngwǔ","midi"],["下午","xiàwǔ","l’après-midi"],["晚上","wǎnshang","le soir"],["今天 / 明天","jīntiān / míngtiān","aujourd’hui / demain"],["昨天","zuótiān","hier","昨天我睡得很晚。","zuótiān wǒ shuì de hěn wǎn.","Hier je me suis couché très tard."],["后天","hòutiān","après-demain"],["星期","xīngqī","semaine, jour de la semaine","今天星期几？","jīntiān xīngqī jǐ?","On est quel jour aujourd’hui ?"],["星期天","xīngqītiān","dimanche"],["月 / 号","yuè / hào","mois / jour (date)","十一月十八号","shíyī yuè shíbā hào","le 18 novembre"],["睡午觉","shuì wǔjiào","faire la sieste"],["睡觉","shuìjiào","dormir, se coucher","我晚上十一点睡觉。","wǒ wǎnshang shíyī diǎn shuìjiào.","Je me couche à 23 h."],["工作","gōngzuò","travailler, travail"],["可能","kěnéng","peut-être, possible"],["或者","huòzhě","ou (bien)","看书或者看电视","kàn shū huòzhě kàn diànshì","lire ou regarder la télé"],["当…的时候","dāng… de shíhou","quand, au moment où"],["一天","yì tiān","une journée"],["收拾","shōushi","ranger"],["毛巾","máojīn","serviette"],["玉米","yùmǐ","maïs"],["打电话","dǎ diànhuà","téléphoner"],["吃完","chī wán","finir de manger","吃完饭以后，我去散步。","chī wán fàn yǐhòu, wǒ qù sànbù.","Après manger, je vais me promener."]],
+ep10:[["身体","shēntǐ","corps","我们来学习身体的词汇。","wǒmen lái xuéxí shēntǐ de cíhuì.","Apprenons le vocabulaire du corps."],["头","tóu","tête"],["头发","tóufa","cheveux","她的头发很长。","tā de tóufa hěn cháng.","Ses cheveux sont très longs."],["眉毛","méimao","sourcils"],["鼻子","bízi","nez"],["嘴巴","zuǐba","bouche"],["牙","yá","dent"],["耳朵","ěrduo","oreille"],["脖子","bózi","cou"],["手","shǒu","main","我用手拿杯子。","wǒ yòng shǒu ná bēizi.","Je prends le verre avec la main."],["手指","shǒuzhǐ","doigt"],["手臂","shǒubì","bras"],["腿","tuǐ","jambe","走了很久，我的腿有点累。","zǒu le hěn jiǔ, wǒ de tuǐ yǒudiǎn lèi.","J’ai marché longtemps, mes jambes sont un peu fatiguées."],["膝盖","xīgài","genou"],["脚","jiǎo","pied"],["弯","wān","plier, courbé","把膝盖弯一下。","bǎ xīgài wān yíxià.","Plie un peu le genou."],["直","zhí","droit (pas plié)"],["散步","sànbù","se promener","我们去江边散步。","wǒmen qù jiāngbiān sànbù.","On va se promener au bord du fleuve."],["走路","zǒulù","marcher"],["跑步","pǎobù","courir, faire un jogging"],["运动","yùndòng","faire du sport"],["太阳","tàiyáng","soleil","今天太阳很大。","jīntiān tàiyáng hěn dà.","Aujourd’hui le soleil tape fort."],["秋天","qiūtiān","automne","秋天很凉快。","qiūtiān hěn liángkuai.","L’automne est agréablement frais."],["树","shù","arbre"],["树叶","shùyè","feuille (d’arbre)","树叶掉下来了。","shùyè diào xiàlái le.","Les feuilles sont tombées."],["草坪","cǎopíng","pelouse"],["捡起来","jiǎn qǐlái","ramasser","我把树叶捡起来。","wǒ bǎ shùyè jiǎn qǐlái.","Je ramasse la feuille."],["咬","yǎo","mordre","咬一口。","yǎo yì kǒu.","Prends une bouchée."]],
+ep11:[["苹果","píngguǒ","pomme"],["橘子","júzi","mandarine","我很喜欢吃橘子。","wǒ hěn xǐhuan chī júzi.","J’adore les mandarines."],["橙子","chéngzi","orange (fruit)"],["柠檬","níngméng","citron","柠檬很酸。","níngméng hěn suān.","Le citron est très acide."],["草莓","cǎoméi","fraise"],["蓝莓","lánméi","myrtille"],["芒果","mángguǒ","mangue"],["菠萝","bōluó","ananas"],["猕猴桃","míhóutáo","kiwi"],["百香果","bǎixiāngguǒ","fruit de la passion"],["火龙果","huǒlóngguǒ","fruit du dragon"],["龙眼","lóngyǎn","longane"],["柿子","shìzi","kaki"],["梨","lí","poire"],["柚子","yòuzi","pomelo"],["杨桃","yángtáo","carambole"],["酸","suān","acide"],["甜","tián","sucré","这个芒果很甜。","zhège mángguǒ hěn tián.","Cette mangue est très sucrée."],["脆","cuì","croquant"],["硬","yìng","dur"],["皮","pí","peau (d’un fruit)"],["剥开","bāokāi","éplucher","把橘子剥开。","bǎ júzi bāokāi.","Épluche la mandarine."],["切成两半","qiē chéng liǎng bàn","couper en deux","把百香果切成两半。","bǎ bǎixiāngguǒ qiē chéng liǎng bàn.","Coupe le fruit de la passion en deux."],["成熟","chéngshú","mûr"],["新鲜","xīnxiān","frais (pas vieux)"],["味道","wèidao","goût, saveur","味道怎么样？","wèidao zěnmeyàng?","Ça a quel goût ?"],["健康","jiànkāng","sain, santé"],["喜欢","xǐhuan","aimer (bien)","你喜欢吃什么水果？","nǐ xǐhuan chī shénme shuǐguǒ?","Quel fruit aimes-tu manger ?"],["一串","yí chuàn","une grappe","一串葡萄","yí chuàn pútao","une grappe de raisin"]],
+ep12:[["一 二 三","yī èr sān","un, deux, trois"],["四 五 六","sì wǔ liù","quatre, cinq, six"],["七 八 九 十","qī bā jiǔ shí","sept, huit, neuf, dix"],["数","shǔ","compter","我们来数一数。","wǒmen lái shǔ yi shǔ.","Comptons un peu."],["多少","duōshao","combien","这里有多少个人？","zhèlǐ yǒu duōshao ge rén?","Combien de personnes y a-t-il ici ?"],["两","liǎng","deux (devant un classificateur)","两个人","liǎng ge rén","deux personnes"],["个","ge","classificateur général","一个公园","yí ge gōngyuán","un parc"],["辆","liàng","classificateur des véhicules","三辆自行车","sān liàng zìxíngchē","trois vélos"],["片","piàn","classificateur des choses plates","一片树叶","yí piàn shùyè","une feuille"],["只","zhī","classificateur des animaux","一只鸟","yì zhī niǎo","un oiseau"],["条","tiáo","classificateur des choses longues","一条路","yì tiáo lù","une route"],["件","jiàn","classificateur des vêtements","一件外套","yí jiàn wàitào","un manteau"],["棵","kē","classificateur des arbres","一棵树","yì kē shù","un arbre"],["根","gēn","classificateur des bâtons, colonnes","一根柱子","yì gēn zhùzi","une colonne"],["层","céng","étage, couche","这栋楼有三层。","zhè dòng lóu yǒu sān céng.","Ce bâtiment a trois étages."],["公园","gōngyuán","parc"],["长椅","chángyǐ","banc"],["自行车","zìxíngchē","vélo"],["轮子","lúnzi","roue"],["台阶","táijiē","marches, escalier"],["扶手","fúshou","rampe, main courante"],["湖","hú","lac"],["鸟","niǎo","oiseau"],["下雨","xiàyǔ","pleuvoir","快要下雨了。","kuài yào xiàyǔ le.","Il va bientôt pleuvoir."],["人行道","rénxíngdào","trottoir"],["箭头","jiàntóu","flèche"]],
+ep13:[["形状","xíngzhuàng","forme","这是什么形状？","zhè shì shénme xíngzhuàng?","C’est quelle forme ?"],["圆形","yuánxíng","rond, cercle","西瓜是圆形的。","xīguā shì yuánxíng de.","La pastèque est ronde."],["长方形","chángfāngxíng","rectangle","冰箱是长方形的。","bīngxiāng shì chángfāngxíng de.","Le frigo est rectangulaire."],["正方形","zhèngfāngxíng","carré"],["三角形","sānjiǎoxíng","triangle"],["椭圆形","tuǒyuánxíng","ovale"],["红色","hóngsè","rouge"],["黄色","huángsè","jaune","香蕉是黄色的。","xiāngjiāo shì huángsè de.","La banane est jaune."],["绿色","lǜsè","vert"],["橙色","chéngsè","orange (couleur)"],["粉色","fěnsè","rose"],["紫色","zǐsè","violet"],["棕色","zōngsè","marron"],["银色","yínsè","argenté"],["深 / 浅","shēn / qiǎn","foncé / clair","深蓝色和浅蓝色","shēnlánsè hé qiǎnlánsè","bleu foncé et bleu clair"],["透明","tòumíng","transparent","这个杯子是透明的。","zhège bēizi shì tòumíng de.","Ce verre est transparent."],["彩虹","cǎihóng","arc-en-ciel"],["云","yún","nuage"],["洋葱","yángcōng","oignon"],["手提包","shǒutíbāo","sac à main"],["花盆","huāpén","pot de fleurs"],["植物","zhíwù","plante"],["柱子","zhùzi","colonne, pilier"],["一样","yíyàng","pareil","它们的颜色不一样。","tāmen de yánsè bù yíyàng.","Leurs couleurs ne sont pas les mêmes."],["有意思","yǒu yìsi","intéressant, amusant","真有意思！","zhēn yǒu yìsi!","Vraiment intéressant !"],["发现","fāxiàn","découvrir, remarquer","你发现了吗？","nǐ fāxiàn le ma?","Tu as remarqué ?"]]
+};
+
+const nb = s => s.replace(/ ([?!:;»])/g, " $1");
+const ALL = [], BYK = {};
+EPS.forEach((e, i) => {
+  e.n = i + 1;
+  e.words = RAW[e.id].map(r => {
+    const w = { k: e.id + ":" + r[0], ep: e.id, zh: r[0], py: r[1], fr: nb(r[2]), ex: r[3] ? { zh: r[3], py: r[4], fr: nb(r[5]) } : null };
+    ALL.push(w); BYK[w.k] = w; return w;
+  });
+  const c = Math.ceil(e.words.length / 3);
+  e.chunks = [0, 1, 2].map(x => e.words.slice(x * c, (x + 1) * c));
+});
+const EPBY = Object.fromEntries(EPS.map(e => [e.id, e]));
+
+/* ---------- HSK 1 à 3, nouveau programme (2025) : listes officielles, traduites en français ---------- */
+const HSKRAW = {"1":[["爱","ài","aimer"],["八","bā","huit"],["爸爸","bàba","papa"],["吧","ba","particule (suggestion : « …, d’accord ? »)"],["白天","báitiān","la journée, le jour"],["百","bǎi","cent"],["半","bàn","demi, moitié"],["包子","bāozi","brioche farcie à la vapeur"],["杯子","bēizi","verre, tasse"],["本","běn","classificateur des livres"],["边","biān","côté"],["便宜","piányi","pas cher"],["病","bìng","maladie"],["不","bù","ne… pas, non"],["不客气","bùkèqi","de rien"],["不要","bùyào","ne… pas (interdiction), ne veux pas"],["菜","cài","plat, légume"],["茶","chá","thé"],["唱","chàng","chanter"],["超市","chāoshì","supermarché"],["车","chē","voiture, véhicule"],["吃","chī","manger"],["出租车","chūzūchē","taxi"],["穿","chuān","porter, mettre (vêtement)"],["打电话","dǎdiànhuà","téléphoner"],["大","dà","grand"],["大家","dàjiā","tout le monde"],["大学","dàxué","université"],["大学生","dàxuéshēng","étudiant (université)"],["到","dào","arriver, jusqu’à"],["的","de","de (possession, particule)"],["弟弟","dìdi","petit frère"],["第","dì","ordinal (第一 : premier)"],["点","diǎn","heure ; point ; un peu"],["电话","diànhuà","téléphone"],["电脑","diànnǎo","ordinateur"],["电视","diànshì","télévision"],["电影","diànyǐng","film"],["电影院","diànyǐngyuàn","cinéma"],["店","diàn","boutique, magasin"],["东西","dōngxi","chose, truc"],["都","dōu","tous, tout"],["读","dú","lire (à voix haute), étudier"],["读书","dúshū","lire, étudier"],["对","duì","correct, juste ; envers"],["对不起","duìbuqǐ","pardon, désolé"],["多","duō","beaucoup, nombreux"],["多少","duōshao","combien"],["儿子","érzi","fils"],["二","èr","deux"],["饭","fàn","repas ; riz cuit"],["饭店","fàndiàn","restaurant, hôtel"],["房间","fángjiān","pièce, chambre"],["飞机","fēijī","avion"],["非常","fēicháng","très, extrêmement"],["分","fēn","minute ; diviser ; point (note)"],["分钟","fēnzhōng","minute"],["高兴","gāoxìng","content, heureux"],["哥哥","gēge","grand frère"],["歌","gē","chanson"],["个","gè","classificateur général"],["给","gěi","donner ; pour, à"],["工作","gōngzuò","travailler, travail"],["公司","gōngsī","entreprise"],["狗","gǒu","chien"],["贵","guì","cher"],["国","guó","pays"],["还","hái","encore, aussi"],["孩子","háizi","enfant"],["汉语","Hànyǔ","langue chinoise"],["汉字","hànzì","caractère chinois"],["好","hǎo","bien, bon"],["好吃","hǎochī","bon (à manger)"],["好看","hǎokàn","joli, beau à voir"],["好听","hǎotīng","agréable à écouter"],["好玩儿","hǎowánr","amusant"],["号","hào","numéro ; jour (date)"],["喝","hē","boire"],["和","hé","et, avec"],["很","hěn","très"],["后","hòu","après, derrière"],["回","huí","retourner, rentrer ; fois"],["会","huì","savoir (faire) ; pouvoir, aller (futur)"],["火车","huǒchē","train"],["鸡蛋","jīdàn","œuf"],["几","jǐ","combien (petit nombre)"],["家","jiā","maison, famille"],["家人","jiārén","membre de la famille"],["见","jiàn","voir, rencontrer"],["件","jiàn","classificateur des vêtements, affaires"],["饺子","jiǎozi","raviolis chinois"],["叫","jiào","s’appeler ; appeler"],["姐姐","jiějie","grande sœur"],["今年","jīnnián","cette année"],["今天","jīntiān","aujourd’hui"],["九","jiǔ","neuf"],["觉得","juéde","trouver, penser"],["开","kāi","ouvrir ; conduire"],["开车","kāichē","conduire"],["看","kàn","regarder, voir ; lire"],["看病","kànbìng","consulter un médecin"],["看见","kànjiàn","voir, apercevoir"],["可以","kěyǐ","pouvoir, avoir le droit"],["课","kè","cours, leçon"],["口","kǒu","bouche ; classificateur (personnes d’un foyer)"],["块","kuài","yuan (oral) ; morceau"],["来","lái","venir"],["老师","lǎoshī","professeur"],["了","le","particule d’action accomplie"],["冷","lěng","froid"],["里","lǐ","dans, à l’intérieur"],["两","liǎng","deux (devant un classificateur)"],["零","líng","zéro"],["六","liù","six"],["妈妈","māma","maman"],["吗","ma","particule de question"],["买","mǎi","acheter"],["卖","mài","vendre"],["忙","máng","occupé"],["猫","māo","chat"],["没关系","méiguānxi","ce n’est pas grave"],["没有","méiyǒu","ne pas avoir ; ne pas (passé)"],["妹妹","mèimei","petite sœur"],["们","men","marque du pluriel (personnes)"],["米饭","mǐfàn","riz cuit"],["面包","miànbāo","pain"],["面条儿","miàntiáor","nouilles"],["名字","míngzi","nom, prénom"],["明年","míngnián","l’année prochaine"],["明天","míngtiān","demain"],["哪","nǎ","quel, lequel"],["哪儿","nǎr","où"],["哪里","nǎlǐ","où"],["哪些","nǎxiē","lesquels"],["那","nà","ce, cela"],["那边","nàbian","là-bas"],["那儿","nàr","là-bas"],["那里","nàli","là-bas"],["那些","nàxiē","ceux-là"],["男","nán","homme, masculin"],["男朋友","nánpéngyou","petit ami"],["呢","ne","particule (« et toi ? »)"],["能","néng","pouvoir, être capable de"],["你","nǐ","tu, toi"],["你们","nǐmen","vous (pluriel)"],["年","nián","année"],["您","nín","vous (politesse)"],["牛奶","niúnǎi","lait"],["女","nǚ","femme, féminin"],["女儿","nǚ'ér","fille (enfant)"],["女朋友","nǚpéngyou","petite amie"],["女士","nǚshì","madame"],["朋友","péngyou","ami"],["漂亮","piàoliang","beau, joli"],["苹果","píngguǒ","pomme"],["七","qī","sept"],["起床","qǐchuáng","se lever"],["千","qiān","mille"],["前","qián","devant, avant"],["钱","qián","argent"],["请","qǐng","s’il vous plaît ; inviter"],["请问","qǐngwèn","excusez-moi (pour demander)"],["去","qù","aller"],["去年","qùnián","l’année dernière"],["热","rè","chaud"],["人","rén","personne, gens"],["认识","rènshi","connaître (quelqu’un)"],["日","rì","jour ; soleil"],["三","sān","trois"],["商店","shāngdiàn","magasin"],["上","shàng","sur, en haut ; monter"],["上班","shàngbān","aller au travail"],["上课","shàngkè","aller en cours"],["上午","shàngwǔ","matinée"],["上学","shàngxué","aller à l’école"],["少","shǎo","peu"],["什么","shénme","quoi, quel"],["生病","shēngbìng","tomber malade"],["十","shí","dix"],["时候","shíhou","moment"],["时间","shíjiān","temps"],["事","shì","affaire, chose (à faire)"],["是","shì","être"],["手机","shǒujī","téléphone portable"],["书","shū","livre"],["书店","shūdiàn","librairie"],["谁","shéi","qui"],["水","shuǐ","eau"],["水果","shuǐguǒ","fruit"],["睡","shuì","dormir"],["睡觉","shuìjiào","dormir, aller se coucher"],["说","shuō","dire, parler"],["说话","shuōhuà","parler"],["四","sì","quatre"],["岁","suì","an (âge)"],["他","tā","il, lui"],["他们","tāmen","ils, eux"],["它","tā","il, elle (objet, animal)"],["它们","tāmen","ils, elles (objets, animaux)"],["她","tā","elle"],["她们","tāmen","elles"],["太","tài","trop"],["天","tiān","jour ; ciel"],["天气","tiānqì","temps (météo)"],["听","tīng","écouter"],["听见","tīngjiàn","entendre"],["同学","tóngxué","camarade de classe"],["外","wài","dehors, extérieur"],["外边","wàibian","dehors"],["玩","wán","jouer, s’amuser"],["晚","wǎn","tard"],["晚饭","wǎnfàn","dîner"],["晚上","wǎnshang","soir"],["喂","wèi","allô"],["问","wèn","demander"],["问题","wèntí","question, problème"],["我","wǒ","je, moi"],["我们","wǒmen","nous"],["五","wǔ","cinq"],["午饭","wǔfàn","déjeuner"],["喜欢","xǐhuan","aimer (bien)"],["下","xià","sous, en bas ; descendre ; prochain"],["下班","xiàbān","finir le travail"],["下课","xiàkè","finir le cours"],["下午","xiàwǔ","après-midi"],["下雨","xiàyǔ","pleuvoir"],["先生","xiānsheng","monsieur"],["现在","xiànzài","maintenant"],["想","xiǎng","vouloir, penser à"],["小","xiǎo","petit"],["小朋友","xiǎopéngyou","enfant"],["小时","xiǎoshí","heure (durée)"],["小学","xiǎoxué","école primaire"],["小学生","xiǎoxuéshēng","écolier"],["些","xiē","quelques"],["写","xiě","écrire"],["谢谢","xièxie","merci"],["新","xīn","nouveau"],["星期","xīngqī","semaine"],["星期日","xīngqīrì","dimanche"],["星期天","xīngqītiān","dimanche"],["休息","xiūxi","se reposer"],["学","xué","apprendre"],["学生","xuésheng","élève, étudiant"],["学习","xuéxí","étudier"],["学校","xuéxiào","école"],["雪","xuě","neige"],["要","yào","vouloir ; falloir ; aller (futur)"],["也","yě","aussi"],["一","yī","un"],["一半","yíbàn","moitié"],["一点儿","yìdiǎnr","un peu"],["一些","yìxiē","quelques"],["衣服","yīfu","vêtements"],["医生","yīshēng","médecin"],["医院","yīyuàn","hôpital"],["椅子","yǐzi","chaise"],["有","yǒu","avoir, il y a"],["有的","yǒude","certains"],["有点儿","yǒudiǎnr","un peu (souvent négatif)"],["有些","yǒuxiē","certains, quelques"],["雨","yǔ","pluie"],["元","yuán","yuan"],["月","yuè","mois ; lune"],["再","zài","encore, de nouveau"],["再见","zàijiàn","au revoir"],["在","zài","être à, se trouver ; en train de"],["早","zǎo","tôt ; bonjour (matin)"],["早饭","zǎofàn","petit-déjeuner"],["早上","zǎoshang","matin"],["怎么","zěnme","comment"],["怎么样","zěnmeyàng","comment (c’est)"],["找","zhǎo","chercher"],["这","zhè","ce, ceci"],["这边","zhèbiān","par ici"],["这儿","zhèr","ici"],["这里","zhèlǐ","ici"],["这些","zhèxiē","ceux-ci"],["真","zhēn","vraiment"],["正在","zhèngzài","être en train de"],["知道","zhīdào","savoir"],["只","zhǐ","seulement"],["中国","Zhōngguó","Chine"],["中文","Zhōngwén","chinois (langue)"],["中午","zhōngwǔ","midi"],["中学","zhōngxué","collège, lycée"],["中学生","zhōngxuéshēng","collégien, lycéen"],["住","zhù","habiter"],["桌子","zhuōzi","table"],["字","zì","caractère, mot"],["昨天","zuótiān","hier"],["坐","zuò","s’asseoir ; prendre (transport)"],["做","zuò","faire"],["做饭","zuòfàn","cuisiner"]],"2":[["啊","a","ah ! (exclamation, particule)"],["爱好","àihào","loisir, passion ; aimer"],["白色","báisè","blanc"],["班","bān","classe, groupe ; équipe"],["帮","bāng","aider"],["帮忙","bāngmáng","rendre service, aider"],["包","bāo","sac ; envelopper"],["本子","běnzi","cahier"],["比","bǐ","comparer ; plus que"],["笔","bǐ","stylo"],["别","bié","ne… pas (impératif) ; autre"],["不错","bùcuò","pas mal, bien"],["不好意思","bùhǎoyìsi","désolé, excusez-moi (gêne)"],["车站","chēzhàn","gare, arrêt"],["出","chū","sortir"],["出国","chūguó","partir à l’étranger"],["出来","chūlái","sortir (vers ici)"],["出门","chūmén","sortir de chez soi"],["出去","chūqù","sortir (vers là-bas)"],["床","chuáng","lit"],["词","cí","mot"],["次","cì","fois"],["从","cóng","depuis, à partir de"],["从小","cóngxiǎo","depuis l’enfance"],["错","cuò","faux, erreur"],["打","dǎ","frapper ; jouer (ballon)"],["打车","dǎchē","prendre un taxi"],["打开","dǎkāi","ouvrir, allumer"],["但","dàn","mais"],["但是","dànshì","mais"],["地","dì","sol, terre"],["地铁","dìtiě","métro"],["得","de","particule de degré (跑得快) ; devoir"],["等","děng","attendre ; etc."],["懂","dǒng","comprendre"],["动","dòng","bouger"],["饭馆","fànguǎn","restaurant"],["飞","fēi","voler (dans l’air)"],["高","gāo","haut, grand"],["高中","gāozhōng","lycée"],["告诉","gàosu","dire (à quelqu’un), informer"],["个子","gèzi","taille (d’une personne)"],["跟","gēn","avec ; suivre"],["公交车","gōngjiāochē","bus"],["过","guò","passer, traverser ; particule d’expérience"],["过来","guòlái","venir (par ici)"],["过年","guònián","fêter le Nouvel An chinois"],["过去","guòqù","passé ; aller (par là)"],["还是","háishi","ou bien (question) ; toujours"],["黑色","hēisè","noir"],["红茶","hóngchá","thé noir"],["红色","hóngsè","rouge"],["后面","hòumian","derrière"],["花","huā","fleur ; dépenser"],["画","huà","dessiner, peindre"],["坏","huài","mauvais, cassé"],["回来","huílai","revenir"],["回去","huíqu","retourner"],["机场","jīchǎng","aéroport"],["机票","jīpiào","billet d’avion"],["记得","jìde","se souvenir"],["间","jiān","classificateur des pièces ; entre"],["教","jiāo","enseigner"],["教室","jiàoshì","salle de classe"],["介绍","jièshào","présenter"],["近","jìn","proche"],["进","jìn","entrer"],["进来","jìnlái","entrer (vers ici)"],["进去","jìnqù","entrer (vers là-bas)"],["经常","jīngcháng","souvent"],["酒店","jiǔdiàn","hôtel"],["就","jiù","alors, dès ; justement"],["咖啡","kāfēi","café"],["开始","kāishǐ","commencer"],["开学","kāixué","rentrée scolaire"],["考","kǎo","passer un examen"],["考试","kǎoshì","examen"],["可能","kěnéng","peut-être, possible"],["裤子","kùzi","pantalon"],["快","kuài","rapide"],["快乐","kuàilè","joyeux, heureux"],["快要","kuàiyào","être sur le point de"],["篮球","lánqiú","basket-ball"],["累","lèi","fatigué"],["离","lí","être éloigné de"],["里面","lǐmiàn","à l’intérieur"],["楼","lóu","bâtiment, étage"],["路","lù","route, chemin"],["路上","lùshang","en chemin"],["旅游","lǚyóu","voyager"],["绿茶","lǜchá","thé vert"],["绿色","lǜsè","vert"],["慢","màn","lent"],["没意思","méiyìsi","ennuyeux"],["每","měi","chaque"],["门","mén","porte"],["门口","ménkǒu","devant la porte, entrée"],["门票","ménpiào","billet d’entrée"],["面","miàn","côté, face"],["名","míng","nom ; place (classement)"],["拿","ná","prendre, tenir"],["那么","nàme","alors ; si, tellement"],["那样","nàyàng","comme ça"],["奶茶","nǎichá","thé au lait"],["奶奶","nǎinai","grand-mère (paternelle)"],["男孩儿","nánháir","garçon"],["鸟","niǎo","oiseau"],["女孩儿","nǚháir","fille"],["旁边","pángbiān","à côté"],["跑","pǎo","courir"],["跑步","pǎobù","courir, faire du jogging"],["票","piào","billet, ticket"],["妻子","qīzi","épouse"],["起来","qǐlai","se lever ; commencer à"],["前面","qiánmiàn","devant"],["晴","qíng","ensoleillé, dégagé"],["球","qiú","ballon"],["让","ràng","laisser, faire faire"],["肉","ròu","viande"],["商场","shāngchǎng","centre commercial"],["上来","shànglái","monter (vers ici)"],["上面","shàngmiàn","dessus"],["上去","shàngqù","monter (vers là-bas)"],["上网","shàngwǎng","aller sur internet"],["身体","shēntǐ","corps ; santé"],["生日","shēngrì","anniversaire"],["时","shí","heure, moment"],["事情","shìqing","affaire, chose"],["手","shǒu","main"],["手表","shǒubiǎo","montre"],["书包","shūbāo","cartable"],["舒服","shūfu","confortable, bien"],["送","sòng","offrir ; accompagner ; livrer"],["虽然","suīrán","bien que"],["所以","suǒyǐ","donc"],["疼","téng","avoir mal"],["踢","tī","donner un coup de pied ; jouer (football)"],["题","tí","question, exercice"],["条","tiáo","classificateur des choses longues"],["跳舞","tiàowǔ","danser"],["头","tóu","tête"],["外国","wàiguó","étranger (pays)"],["外面","wàimiàn","dehors"],["完","wán","finir"],["万","wàn","dix mille"],["网上","wǎngshàng","en ligne"],["往","wǎng","vers"],["忘","wàng","oublier"],["为什么","wèishénme","pourquoi"],["位","wèi","classificateur poli des personnes"],["希望","xīwàng","espérer"],["洗","xǐ","laver"],["洗手间","xǐshǒujiān","toilettes"],["下来","xiàlai","descendre (vers ici)"],["下面","xiàmiàn","dessous"],["下去","xiàqù","descendre (vers là-bas)"],["小孩儿","xiǎoháir","enfant"],["小时候","xiǎoshíhou","dans l’enfance"],["笑","xiào","rire, sourire"],["姓","xìng","nom de famille ; s’appeler (nom)"],["姓名","xìngmíng","nom complet"],["颜色","yánsè","couleur"],["眼睛","yǎnjing","yeux"],["药","yào","médicament"],["药店","yàodiàn","pharmacie"],["爷爷","yéye","grand-père (paternel)"],["一会儿","yíhuìr","un moment"],["一起","yìqǐ","ensemble"],["已经","yǐjīng","déjà"],["意思","yìsi","sens, signification"],["因为","yīnwèi","parce que"],["阴","yīn","nuageux, couvert"],["游","yóu","nager"],["游泳","yóuyǒng","nager, natation"],["有时","yǒushí","parfois"],["有意思","yǒuyìsi","intéressant"],["右","yòu","droite"],["右边","yòubian","à droite"],["鱼","yú","poisson"],["远","yuǎn","loin"],["运动","yùndòng","faire du sport ; sport"],["站","zhàn","se tenir debout ; station"],["长","cháng","long"],["丈夫","zhàngfu","mari"],["这么","zhème","si, tellement"],["这样","zhèyàng","comme ceci"],["着","zhe","particule de continuité"],["正","zhèng","juste, droit ; en train de"],["周","zhōu","semaine"],["准备","zhǔnbèi","préparer"],["自己","zìjǐ","soi-même"],["走","zǒu","marcher, partir"],["走路","zǒulù","marcher"],["足球","zúqiú","football"],["最","zuì","le plus"],["左","zuǒ","gauche"],["左边","zuǒbian","à gauche"]],"3":[["阿姨","āyí","tante ; madame (dame plus âgée)"],["矮","ǎi","petit (taille), bas"],["爱人","àiren","époux, épouse"],["安静","ānjìng","calme, silencieux"],["安全","ānquán","sûr, sécurité"],["把","bǎ","particule (把 + objet + verbe) ; prendre"],["班级","bānjí","classe (groupe d’élèves)"],["搬","bān","déplacer, porter"],["搬家","bānjiā","déménager"],["办","bàn","faire, s’occuper de"],["办法","bànfǎ","moyen, solution"],["办公室","bàngōngshì","bureau"],["半天","bàntiān","une demi-journée ; un bon moment"],["帮助","bāngzhù","aider, aide"],["饱","bǎo","rassasié"],["报纸","bàozhǐ","journal"],["北","běi","nord"],["北方","běifāng","le Nord"],["被","bèi","particule du passif"],["比较","bǐjiào","assez, plutôt ; comparer"],["比如","bǐrú","par exemple"],["比赛","bǐsài","compétition, match"],["笔记","bǐjì","notes"],["笔记本","bǐjìběn","carnet ; ordinateur portable"],["必须","bìxū","devoir, il faut"],["变","biàn","changer"],["变成","biànchéng","devenir"],["变化","biànhuà","changement"],["遍","biàn","fois (du début à la fin)"],["表演","biǎoyǎn","spectacle ; jouer (sur scène)"],["别的","biéde","autre"],["别人","biérén","les autres"],["宾馆","bīnguǎn","hôtel"],["冰","bīng","glace"],["冰箱","bīngxiāng","réfrigérateur"],["病人","bìngrén","malade, patient"],["不但","bùdàn","non seulement"],["不见","bùjiàn","ne pas voir ; disparaître"],["不久","bùjiǔ","bientôt, peu après"],["不同","bùtóng","différent"],["不行","bùxíng","ça ne va pas"],["不用","bùyòng","pas besoin de"],["才","cái","seulement (alors) ; ne… que"],["菜单","càidān","menu"],["参加","cānjiā","participer"],["草","cǎo","herbe"],["草地","cǎodì","pelouse"],["层","céng","étage, couche"],["查","chá","chercher, vérifier"],["差","chà","mauvais ; manquer"],["差不多","chàbuduō","presque, à peu près"],["尝","cháng","goûter"],["常","cháng","souvent"],["常常","chángcháng","souvent"],["常见","chángjiàn","courant, fréquent"],["常用","chángyòng","d’usage courant"],["衬衫","chènshān","chemise"],["成绩","chéngjì","résultats, notes"],["城市","chéngshì","ville"],["迟到","chídào","être en retard"],["出发","chūfā","partir"],["出生","chūshēng","naître"],["出院","chūyuàn","sortir de l’hôpital"],["初中","chūzhōng","collège"],["除了","chúle","à part, en plus de"],["船","chuán","bateau"],["春天","chūntiān","printemps"],["词典","cídiǎn","dictionnaire"],["聪明","cōngming","intelligent"],["打扫","dǎsǎo","nettoyer"],["打算","dǎsuàn","prévoir de, compter"],["大概","dàgài","probablement, environ"],["大人","dàren","adulte"],["大小","dàxiǎo","taille"],["大熊猫","dàxióngmāo","panda géant"],["大衣","dàyī","manteau"],["带","dài","apporter, emmener"],["担心","dānxīn","s’inquiéter"],["蛋糕","dàngāo","gâteau"],["当然","dāngrán","bien sûr"],["到处","dàochù","partout"],["地点","dìdiǎn","lieu"],["地方","dìfang","endroit"],["地图","dìtú","carte (géographique)"],["的话","dehuà","si (…的话)"],["得到","dédào","obtenir"],["得分","défēn","marquer des points"],["灯","dēng","lampe"],["电","diàn","électricité"],["电梯","diàntī","ascenseur"],["丢","diū","perdre"],["东","dōng","est"],["东北","dōngběi","nord-est"],["东方","dōngfāng","l’Orient, l’est"],["东南","dōngnán","sud-est"],["冬天","dōngtiān","hiver"],["懂得","dǒngde","comprendre, savoir"],["动物","dòngwù","animal"],["动物园","dòngwùyuán","zoo"],["短","duǎn","court"],["短裤","duǎnkù","short"],["段","duàn","segment, passage"],["锻炼","duànliàn","faire de l’exercice"],["对话","duìhuà","dialogue"],["饿","è","avoir faim"],["而且","érqiě","de plus"],["耳朵","ěrduo","oreille"],["耳机","ěrjī","écouteurs"],["发","fā","envoyer"],["发烧","fāshāo","avoir de la fièvre"],["发生","fāshēng","se produire"],["发现","fāxiàn","découvrir, remarquer"],["发展","fāzhǎn","développer, développement"],["方便","fāngbiàn","pratique"],["方便面","fāngbiànmiàn","nouilles instantanées"],["方法","fāngfǎ","méthode"],["方向","fāngxiàng","direction"],["房子","fángzi","maison"],["放","fàng","mettre, poser"],["放假","fàngjià","être en vacances"],["放心","fàngxīn","être rassuré"],["放学","fàngxué","sortir de l’école"],["分开","fēnkāi","séparer"],["风","fēng","vent"],["封","fēng","classificateur des lettres"],["服务","fúwù","service ; servir"],["附近","fùjìn","à proximité"],["复习","fùxí","réviser"],["夫妻","fūqī","mari et femme"],["该","gāi","devoir (il faudrait)"],["感到","gǎndào","ressentir"],["感冒","gǎnmào","attraper un rhume ; rhume"],["感兴趣","gǎnxìngqù","s’intéresser à"],["干","gàn","faire"],["干净","gānjìng","propre"],["刚","gāng","à l’instant, juste"],["刚才","gāngcái","tout à l’heure"],["刚刚","gānggāng","à l’instant"],["高铁","gāotiě","TGV chinois"],["根据","gēnjù","selon, d’après"],["更","gèng","plus, encore plus"],["工作日","gōngzuòrì","jour ouvré"],["公斤","gōngjīn","kilogramme"],["公园","gōngyuán","parc"],["故事","gùshi","histoire, conte"],["刮","guā","souffler (vent) ; racler"],["关","guān","fermer, éteindre"],["关机","guānjī","éteindre (appareil)"],["关系","guānxi","relation"],["关心","guānxīn","se soucier de"],["关于","guānyú","au sujet de"],["关注","guānzhù","suivre, s’intéresser à"],["国家","guójiā","pays"],["过节","guòjié","fêter une fête"],["海","hǎi","mer"],["害怕","hàipà","avoir peur"],["好多","hǎoduō","beaucoup"],["好久","hǎojiǔ","longtemps"],["好像","hǎoxiàng","on dirait que"],["号码","hàomǎ","numéro"],["合适","héshì","convenable, qui va bien"],["河","hé","rivière"],["黑板","hēibǎn","tableau noir"],["后来","hòulái","ensuite, plus tard"],["后年","hòunián","dans deux ans"],["后天","hòutiān","après-demain"],["护照","hùzhào","passeport"],["花园","huāyuán","jardin"],["画家","huàjiā","peintre"],["环境","huánjìng","environnement"],["换","huàn","changer, échanger"],["欢迎","huānyíng","bienvenue ; accueillir"],["黄色","huángsè","jaune"],["回答","huídá","répondre"],["会议","huìyì","réunion"],["或","huò","ou"],["或者","huòzhě","ou (bien)"],["机会","jīhuì","occasion, chance"],["鸡","jī","poulet"],["极","jí","extrêmement"],["急","jí","pressé, urgent"],["几乎","jīhū","presque"],["记","jì","noter, retenir"],["季","jì","saison"],["季节","jìjié","saison"],["加","jiā","ajouter"],["假期","jiàqī","vacances"],["坚持","jiānchí","persévérer"],["检查","jiǎnchá","vérifier, examen"],["简单","jiǎndān","simple"],["见面","jiànmiàn","se voir, se rencontrer"],["健康","jiànkāng","santé, en bonne santé"],["讲","jiǎng","raconter, expliquer"],["角","jiǎo","dix centimes (de yuan)"],["脚","jiǎo","pied"],["接","jiē","aller chercher ; recevoir"],["街","jiē","rue"],["节","jié","classificateur (cours) ; fête"],["节目","jiémù","émission, programme"],["节日","jiérì","fête"],["结婚","jiéhūn","se marier"],["结束","jiéshù","finir, se terminer"],["解决","jiějué","résoudre"],["借","jiè","emprunter, prêter"],["姐妹","jiěmèi","sœurs"],["斤","jīn","livre (500 g)"],["经过","jīngguò","passer par"],["经理","jīnglǐ","directeur, manager"],["久","jiǔ","longtemps"],["酒","jiǔ","alcool, vin"],["旧","jiù","vieux, usé"],["句","jù","phrase ; classificateur des phrases"],["句子","jùzi","phrase"],["决定","juédìng","décider"],["卡","kǎ","carte"],["开花","kāihuā","fleurir"],["开会","kāihuì","tenir une réunion"],["开机","kāijī","allumer (appareil)"],["开心","kāixīn","content"],["看来","kànlai","on dirait que"],["可","kě","mais ; vraiment"],["可爱","kě'ài","mignon"],["可是","kěshì","mais"],["渴","kě","avoir soif"],["刻","kè","quart d’heure"],["客人","kèrén","invité, client"],["课本","kèběn","manuel scolaire"],["课文","kèwén","texte (de leçon)"],["空调","kōngtiáo","climatisation"],["哭","kū","pleurer"],["筷子","kuàizi","baguettes"],["矿泉水","kuàngquánshuǐ","eau minérale"],["来自","láizì","venir de"],["蓝","lán","bleu"],["老","lǎo","vieux"],["老人","lǎorén","personne âgée"],["了解","liǎojiě","comprendre, connaître"],["离开","líkāi","quitter, partir"],["礼物","lǐwù","cadeau"],["历史","lìshǐ","histoire"],["脸","liǎn","visage"],["练","liàn","s’entraîner"],["练习","liànxí","exercice ; s’exercer"],["凉快","liángkuai","frais (agréable)"],["辆","liàng","classificateur des véhicules"],["聊","liáo","bavarder"],["聊天儿","liáotiānr","discuter, bavarder"],["邻居","línjū","voisin"],["留学","liúxué","étudier à l’étranger"],["留学生","liúxuéshēng","étudiant étranger"],["楼梯","lóutī","escalier"],["路边","lùbiān","bord de la route"],["路口","lùkǒu","carrefour"],["马","mǎ","cheval"],["马路","mǎlù","rue, route"],["马上","mǎshàng","tout de suite"],["满意","mǎnyì","satisfait"],["毛","máo","dix centimes (oral) ; poil"],["米","mǐ","mètre ; riz"],["面前","miànqián","devant (quelqu’un)"],["名单","míngdān","liste de noms"],["名人","míngrén","célébrité"],["明白","míngbai","comprendre ; clair"],["男人","nánrén","homme"],["男生","nánshēng","garçon (élève)"],["南","nán","sud"],["南方","nánfāng","le Sud"],["难","nán","difficile"],["难过","nánguò","triste"],["难看","nánkàn","laid"],["难题","nántí","problème difficile"],["难听","nántīng","désagréable à entendre"],["年级","niánjí","année scolaire"],["年轻","niánqīng","jeune"],["牛","niú","vache, bœuf"],["努力","nǔlì","faire des efforts"],["女人","nǚrén","femme"],["女生","nǚshēng","fille (élève)"],["爬","pá","grimper"],["怕","pà","avoir peur"],["拍照","pāizhào","prendre une photo"],["盘子","pánzi","assiette"],["胖","pàng","gros"],["啤酒","píjiǔ","bière"],["平时","píngshí","d’habitude"],["瓶子","píngzi","bouteille"],["其实","qíshí","en fait"],["其他","qítā","autre"],["奇怪","qíguài","bizarre"],["骑","qí","monter (vélo, cheval)"],["起","qǐ","se lever"],["起飞","qǐfēi","décoller"],["汽车","qìchē","voiture"],["铅笔","qiānbǐ","crayon"],["前年","qiánnián","il y a deux ans"],["前天","qiántiān","avant-hier"],["清楚","qīngchu","clair"],["请假","qǐngjià","demander un congé"],["请客","qǐngkè","inviter (payer pour les autres)"],["秋天","qiūtiān","automne"],["球场","qiúchǎng","terrain de sport"],["裙子","qúnzi","jupe"],["然后","ránhòu","ensuite"],["热情","rèqíng","chaleureux"],["认得","rènde","reconnaître"],["认为","rènwéi","penser, estimer"],["认真","rènzhēn","sérieux, consciencieux"],["容易","róngyì","facile"],["如果","rúguǒ","si"],["伞","sǎn","parapluie"],["扫","sǎo","balayer"],["沙发","shāfā","canapé"],["山","shān","montagne"],["上衣","shàngyī","haut (vêtement)"],["勺子","sháozi","cuillère"],["身边","shēnbiān","à ses côtés"],["身高","shēngāo","taille (hauteur)"],["生活","shēnghuó","vie ; vivre"],["生气","shēngqì","se fâcher"],["声","shēng","son ; voix"],["声音","shēngyīn","son, voix"],["世界","shìjiè","monde"],["市","shì","ville"],["试","shì","essayer"],["室","shì","pièce, salle"],["收","shōu","recevoir, encaisser"],["收到","shōudào","recevoir"],["受","shòu","subir, recevoir"],["受到","shòudào","recevoir, subir"],["瘦","shòu","mince"],["叔叔","shūshu","oncle"],["树","shù","arbre"],["数学","shùxué","mathématiques"],["刷","shuā","brosser"],["双","shuāng","paire"],["水平","shuǐpíng","niveau"],["司机","sījī","chauffeur"],["四季","sìjì","les quatre saisons"],["太阳","tàiyáng","soleil"],["糖","táng","sucre, bonbon"],["特别","tèbié","particulièrement, spécial"],["提高","tígāo","améliorer, augmenter"],["体育","tǐyù","sport (éducation physique)"],["体育馆","tǐyùguǎn","gymnase"],["甜","tián","sucré"],["跳","tiào","sauter"],["听说","tīngshuō","avoir entendu dire"],["挺","tǐng","assez, plutôt (oral)"],["同事","tóngshì","collègue"],["同意","tóngyì","être d’accord"],["头发","tóufa","cheveux"],["突然","tūrán","soudain"],["图书馆","túshūguǎn","bibliothèque"],["腿","tuǐ","jambe"],["外地","wàidì","une autre région"],["外卖","wàimài","plat à emporter, livraison"],["外语","wàiyǔ","langue étrangère"],["完成","wánchéng","accomplir, terminer"],["晚点","wǎndiǎn","en retard (transport)"],["晚会","wǎnhuì","soirée"],["碗","wǎn","bol"],["网球","wǎngqiú","tennis"],["网站","wǎngzhàn","site web"],["忘记","wàngjì","oublier"],["卫生间","wèishēngjiān","salle de bain"],["为","wéi","pour ; être"],["为了","wèile","afin de"],["文化","wénhuà","culture"],["屋子","wūzi","pièce, chambre"],["习惯","xíguàn","habitude ; s’habituer"],["洗衣机","xǐyījī","machine à laver"],["洗澡","xǐzǎo","se laver, se doucher"],["喜爱","xǐ'ài","aimer, adorer"],["西","xī","ouest"],["西北","xīběi","nord-ouest"],["西方","xīfāng","l’Occident"],["西瓜","xīguā","pastèque"],["西南","xīnán","sud-ouest"],["夏天","xiàtiān","été"],["先","xiān","d’abord"],["相机","xiàngjī","appareil photo"],["相信","xiāngxìn","croire"],["香蕉","xiāngjiāo","banane"],["箱子","xiāngzi","valise, caisse"],["向","xiàng","vers"],["像","xiàng","ressembler à"],["小区","xiǎoqū","résidence, quartier"],["小心","xiǎoxīn","faire attention"],["校园","xiàoyuán","campus"],["校长","xiàozhǎng","directeur d’école"],["鞋","xié","chaussure"],["心里","xīnli","dans le cœur, intérieurement"],["新年","xīnnián","Nouvel An"],["新闻","xīnwén","actualités"],["新鲜","xīnxiān","frais"],["信","xìn","lettre ; croire"],["信用卡","xìnyòngkǎ","carte de crédit"],["行","xíng","aller, ça marche"],["行李","xíngli","bagages"],["兴趣","xìngqù","intérêt"],["休假","xiūjià","prendre des congés"],["需要","xūyào","avoir besoin"],["选","xuǎn","choisir"],["选择","xuǎnzé","choisir, choix"],["学期","xuéqī","semestre"],["牙","yá","dent"],["牙刷","yáshuā","brosse à dents"],["羊","yáng","mouton, chèvre"],["养","yǎng","élever (animal)"],["要求","yāoqiú","exiger, exigence"],["页","yè","page"],["一般","yìbān","d’habitude ; ordinaire"],["一边","yìbiān","en même temps ; un côté"],["一定","yídìng","sûrement ; absolument"],["一共","yígòng","au total"],["一块儿","yíkuàir","ensemble"],["一样","yíyàng","pareil"],["一直","yìzhí","toujours ; tout droit"],["以后","yǐhòu","après, plus tard"],["以前","yǐqián","avant, autrefois"],["以上","yǐshàng","au-dessus de, plus de"],["以外","yǐwài","à part, en dehors de"],["以为","yǐwéi","croire (à tort)"],["以下","yǐxià","en dessous de"],["音乐","yīnyuè","musique"],["银行","yínháng","banque"],["银行卡","yínhángkǎ","carte bancaire"],["饮料","yǐnliào","boisson"],["应该","yīnggāi","devoir (il faudrait)"],["影响","yǐngxiǎng","influence ; influencer"],["用","yòng","utiliser"],["邮件","yóujiàn","e-mail, courrier"],["邮箱","yóuxiāng","boîte mail"],["游客","yóukè","touriste"],["游戏","yóuxì","jeu"],["有关","yǒuguān","concerner"],["有名","yǒumíng","célèbre"],["有用","yǒuyòng","utile"],["又","yòu","de nouveau, encore"],["羽毛球","yǔmáoqiú","badminton"],["雨衣","yǔyī","imperméable"],["语言","yǔyán","langue"],["遇到","yùdào","rencontrer (par hasard)"],["遇见","yùjiàn","croiser, rencontrer"],["员","yuán","membre, employé"],["园","yuán","jardin, parc"],["愿意","yuànyì","vouloir bien"],["月亮","yuèliang","lune"],["越","yuè","de plus en plus (越…越)"],["运动会","yùndònghuì","rencontre sportive"],["运动员","yùndòngyuán","athlète"],["咱们","zánmen","nous (inclusif)"],["脏","zāng","sale"],["怎么办","zěnmebàn","que faire ?"],["怎样","zěnyàng","comment"],["张","zhāng","classificateur des choses plates"],["照","zhào","selon ; éclairer"],["照顾","zhàogù","prendre soin de"],["照片","zhàopiàn","photo"],["照相","zhàoxiàng","prendre une photo"],["着急","zháojí","s’inquiéter, être pressé"],["直到","zhídào","jusqu’à"],["只能","zhǐnéng","ne pouvoir que"],["只是","zhǐshì","seulement, simplement"],["只要","zhǐyào","du moment que"],["只有","zhǐyǒu","seulement si"],["纸","zhǐ","papier"],["中","zhōng","au milieu, dans"],["中间","zhōngjiān","au milieu"],["终于","zhōngyú","enfin"],["种","zhǒng","sorte, espèce"],["重要","zhòngyào","important"],["周末","zhōumò","week-end"],["主要","zhǔyào","principal"],["住院","zhùyuàn","être hospitalisé"],["注意","zhùyì","faire attention"],["字典","zìdiǎn","dictionnaire de caractères"],["自行车","zìxíngchē","vélo"],["子","zi","enfant ; suffixe"],["总","zǒng","toujours ; total"],["总是","zǒngshì","toujours"],["嘴","zuǐ","bouche"],["最好","zuìhǎo","le mieux, de préférence"],["最后","zuìhòu","enfin, dernier"],["最近","zuìjìn","récemment"],["作业","zuòyè","devoirs"],["做客","zuòkè","être invité chez quelqu’un"]]};
+const HSK = [1, 2, 3].map(n => {
+  const id = "h" + n;
+  const words = HSKRAW[n].map(r => { const w = { k: id + ":" + r[0], ep: id, zh: r[0], py: r[1], fr: nb(r[2]), ex: null, hsk: n }; BYK[w.k] = w; return w; });
+  const packs = []; for (let i = 0; i < words.length; i += 10) packs.push(words.slice(i, i + 10));
+  if (packs.length > 1 && packs[packs.length - 1].length < 5) { const last = packs.pop(); packs[packs.length - 1] = packs[packs.length - 1].concat(last); }
+  return { id, n, hsk: true, name: "HSK " + n, words, chunks: packs };
+});
+const HBY = Object.fromEntries(HSK.map(h => [h.id, h]));
+/* Les 1 000 mots les plus fréquents (classement de fréquence du projet complete-hsk-vocabulary), traduits en français */
+const FREQRAW = [["的","de","de (possession, particule)"],["了","le","particule d’action accomplie"],["我","wǒ","je, moi"],["是","shì","être"],["你","nǐ","tu, toi"],["在","zài","être à, se trouver ; en train de"],["不","bù","ne… pas, non"],["有","yǒu","avoir, il y a"],["他","tā","il, lui"],["这","zhè","ce, ceci"],["就","jiù","alors, dès ; justement"],["个","gè","classificateur général"],["和","hé","et, avec"],["人","rén","personne, gens"],["说","shuō","dire, parler"],["我们","wǒmen","nous"],["要","yào","vouloir ; falloir ; aller (futur)"],["好","hǎo","bien, bon"],["一","yī","un"],["会","huì","savoir (faire) ; pouvoir, aller (futur)"],["也","yě","aussi"],["都","dōu","tous, tout"],["对","duì","correct, juste ; envers"],["到","dào","arriver, jusqu’à"],["上","shàng","sur, en haut ; monter"],["来","lái","venir"],["很","hěn","très"],["还","hái","encore, aussi"],["去","qù","aller"],["她","tā","elle"],["着","zhe","particule de continuité"],["想","xiǎng","vouloir, penser à"],["给","gěi","donner ; pour, à"],["没有","méiyǒu","ne pas avoir ; ne pas (passé)"],["能","néng","pouvoir, être capable de"],["啊","a","ah ! (exclamation, particule)"],["那","nà","ce, cela"],["他们","tāmen","ils, eux"],["把","bǎ","particule (把 + objet + verbe) ; prendre"],["看","kàn","regarder, voir ; lire"],["做","zuò","faire"],["被","bèi","particule du passif"],["让","ràng","laisser, faire faire"],["但","dàn","mais"],["什么","shénme","quoi, quel"],["自己","zìjǐ","soi-même"],["吧","ba","particule (suggestion : « …, d’accord ? »)"],["得","de","particule de degré (跑得快) ; devoir"],["点","diǎn","heure ; point ; un peu"],["可以","kěyǐ","pouvoir, avoir le droit"],["为","wéi","pour ; être"],["过","guò","passer, traverser ; particule d’expérience"],["没","méi","ne… pas (passé), sans"],["大","dà","grand"],["从","cóng","depuis, à partir de"],["下","xià","sous, en bas ; descendre ; prochain"],["中","zhōng","au milieu, dans"],["而","ér","et, mais (écrit)"],["里","lǐ","dans, à l’intérieur"],["真","zhēn","vraiment"],["现在","xiànzài","maintenant"],["年","nián","année"],["用","yòng","utiliser"],["多","duō","beaucoup, nombreux"],["两","liǎng","deux (devant un classificateur)"],["等","děng","attendre ; etc."],["吗","ma","particule de question"],["天","tiān","jour ; ciel"],["出","chū","sortir"],["已经","yǐjīng","déjà"],["这样","zhèyàng","comme ceci"],["太","tài","trop"],["如果","rúguǒ","si"],["最","zuì","le plus"],["因为","yīnwèi","parce que"],["又","yòu","de nouveau, encore"],["再","zài","encore, de nouveau"],["可","kě","mais ; vraiment"],["呢","ne","particule (« et toi ? »)"],["只","zhǐ","seulement"],["次","cì","fois"],["将","jiāng","va, allait (futur écrit)"],["小","xiǎo","petit"],["知道","zhīdào","savoir"],["时候","shíhou","moment"],["问题","wèntí","question, problème"],["走","zǒu","marcher, partir"],["工作","gōngzuò","travailler, travail"],["就是","jiùshì","c’est justement, c’est ça"],["事","shì","affaire, chose (à faire)"],["它","tā","il, elle (objet, animal)"],["但是","dànshì","mais"],["后","hòu","après, derrière"],["时","shí","heure, moment"],["该","gāi","devoir (il faudrait)"],["家","jiā","maison, famille"],["更","gèng","plus, encore plus"],["可能","kěnéng","peut-être, possible"],["你们","nǐmen","vous (pluriel)"],["前","qián","devant, avant"],["时间","shíjiān","temps"],["怎么","zěnme","comment"],["爱","ài","aimer"],["需要","xūyào","avoir besoin"],["地","dì","sol, terre"],["开始","kāishǐ","commencer"],["这些","zhèxiē","ceux-ci"],["才","cái","seulement (alors) ; ne… que"],["跟","gēn","avec ; suivre"],["喜欢","xǐhuan","aimer (bien)"],["吃","chī","manger"],["谁","shéi","qui"],["与","yǔ","et, avec (écrit)"],["并","bìng","et, de plus ; vraiment (négation)"],["新","xīn","nouveau"],["像","xiàng","ressembler à"],["找","zhǎo","chercher"],["打","dǎ","frapper ; jouer (ballon)"],["还有","háiyǒu","il y a aussi, en plus"],["快","kuài","rapide"],["比","bǐ","comparer ; plus que"],["当","dāng","quand ; être, servir de"],["今天","jīntiān","aujourd’hui"],["话","huà","parole, ce qu’on dit"],["所以","suǒyǐ","donc"],["所","suǒ","particule (所 + verbe) ; lieu"],["还是","háishi","ou bien (question) ; toujours"],["之","zhī","de (écrit, = 的)"],["觉得","juéde","trouver, penser"],["月","yuè","mois ; lune"],["那么","nàme","alors ; si, tellement"],["向","xiàng","vers"],["以","yǐ","avec, par (écrit)"],["这么","zhème","si, tellement"],["认为","rènwéi","penser, estimer"],["看到","kàndào","voir"],["起来","qǐlai","se lever ; commencer à"],["一起","yìqǐ","ensemble"],["起","qǐ","se lever"],["应该","yīnggāi","devoir (il faudrait)"],["带","dài","apporter, emmener"],["死","sǐ","mourir ; mort"],["位","wèi","classificateur poli des personnes"],["几","jǐ","combien (petit nombre)"],["见","jiàn","voir, rencontrer"],["种","zhǒng","sorte, espèce"],["希望","xīwàng","espérer"],["车","chē","voiture, véhicule"],["哦","ó","oh, ah bon"],["一些","yìxiē","quelques"],["找到","zhǎodào","trouver"],["大家","dàjiā","tout le monde"],["发现","fāxiàn","découvrir, remarquer"],["手","shǒu","main"],["听","tīng","écouter"],["非常","fēicháng","très, extrêmement"],["开","kāi","ouvrir ; conduire"],["一定","yídìng","sûrement ; absolument"],["却","què","pourtant, mais"],["叫","jiào","s’appeler ; appeler"],["生活","shēnghuó","vie ; vivre"],["一直","yìzhí","toujours ; tout droit"],["孩子","háizi","enfant"],["这里","zhèlǐ","ici"],["发生","fāshēng","se produire"],["别","bié","ne… pas (impératif) ; autre"],["不过","bùguò","mais, cependant"],["请","qǐng","s’il vous plaît ; inviter"],["钱","qián","argent"],["公司","gōngsī","entreprise"],["不要","bùyào","ne… pas (interdiction), ne veux pas"],["本","běn","classificateur des livres"],["第一","dìyī","premier"],["回","huí","retourner, rentrer ; fois"],["东西","dōngxi","chose, truc"],["成","chéng","devenir ; réussir"],["为了","wèile","afin de"],["三","sān","trois"],["名","míng","nom ; place (classement)"],["一样","yíyàng","pareil"],["只是","zhǐshì","seulement, simplement"],["世界","shìjiè","monde"],["所有","suǒyǒu","tous, tout"],["而且","érqiě","de plus"],["买","mǎi","acheter"],["重要","zhòngyào","important"],["必须","bìxū","devoir, il faut"],["情况","qíngkuàng","situation"],["啦","la","particule (exclamation)"],["问","wèn","demander"],["于","yú","à, dans (écrit)"],["长","cháng","long"],["告诉","gàosu","dire (à quelqu’un), informer"],["出来","chūlái","sortir (vers ici)"],["地方","dìfang","endroit"],["最后","zuìhòu","enfin, dernier"],["老","lǎo","vieux"],["岁","suì","an (âge)"],["成为","chéngwéi","devenir"],["其他","qítā","autre"],["事情","shìqing","affaire, chose"],["行","xíng","aller, ça marche"],["感觉","gǎnjué","sentir ; sensation"],["比赛","bǐsài","compétition, match"],["然后","ránhòu","ensuite"],["担心","dānxīn","s’inquiéter"],["条","tiáo","classificateur des choses longues"],["号","hào","numéro ; jour (date)"],["放","fàng","mettre, poser"],["朋友","péngyou","ami"],["住","zhù","habiter"],["继续","jìxù","continuer"],["场","chǎng","lieu ; classificateur (match, spectacle)"],["拿","ná","prendre, tenir"],["高","gāo","haut, grand"],["心","xīn","cœur"],["件","jiàn","classificateur des vêtements, affaires"],["正","zhèng","juste, droit ; en train de"],["进行","jìnxíng","effectuer, mener"],["为什么","wèishénme","pourquoi"],["已","yǐ","déjà (écrit)"],["之后","zhīhòu","après"],["先","xiān","d’abord"],["或","huò","ou"],["得到","dédào","obtenir"],["张","zhāng","classificateur des choses plates"],["关系","guānxi","relation"],["内","nèi","intérieur, dans"],["出现","chūxiàn","apparaître"],["那些","nàxiē","ceux-là"],["头","tóu","tête"],["准备","zhǔnbèi","préparer"],["水","shuǐ","eau"],["总","zǒng","toujours ; total"],["了解","liǎojiě","comprendre, connaître"],["进","jìn","entrer"],["每","měi","chaque"],["见到","jiàndào","voir, rencontrer"],["美","měi","beau"],["通过","tōngguò","passer par ; grâce à"],["无","wú","ne pas avoir, sans"],["一切","yíqiè","tout"],["写","xiě","écrire"],["周","zhōu","semaine"],["过去","guòqù","passé ; aller (par là)"],["由","yóu","par, de la part de"],["参加","cānjiā","participer"],["国家","guójiā","pays"],["任何","rènhé","n’importe quel"],["您","nín","vous (politesse)"],["电话","diànhuà","téléphone"],["安全","ānquán","sûr, sécurité"],["结果","jiéguǒ","résultat"],["决定","juédìng","décider"],["女","nǚ","femme, féminin"],["送","sòng","offrir ; accompagner ; livrer"],["分","fēn","minute ; diviser ; point (note)"],["选择","xuǎnzé","choisir, choix"],["只有","zhǐyǒu","seulement si"],["或者","huòzhě","ou (bien)"],["笑","xiào","rire, sourire"],["女人","nǚrén","femme"],["不错","bùcuò","pas mal, bien"],["搞","gǎo","faire, s’occuper de (oral)"],["小时","xiǎoshí","heure (durée)"],["此","cǐ","ce, ceci (écrit)"],["如何","rúhé","comment (écrit)"],["机会","jīhuì","occasion, chance"],["受","shòu","subir, recevoir"],["完全","wánquán","complètement"],["有些","yǒuxiē","certains, quelques"],["帮","bāng","aider"],["日","rì","jour ; soleil"],["完","wán","finir"],["别人","biérén","les autres"],["如","rú","comme, si"],["站","zhàn","se tenir debout ; station"],["发","fā","envoyer"],["使","shǐ","rendre, faire que"],["计划","jìhuà","plan, projet"],["可是","kěshì","mais"],["全","quán","tout, entier"],["其实","qíshí","en fait"],["作为","zuòwéi","en tant que"],["连","lián","même ; relier"],["以后","yǐhòu","après, plus tard"],["路","lù","route, chemin"],["要求","yāoqiú","exiger, exigence"],["男人","nánrén","homme"],["玩","wán","jouer, s’amuser"],["信","xìn","lettre ; croire"],["正在","zhèngzài","être en train de"],["队","duì","équipe"],["门","mén","porte"],["当然","dāngrán","bien sûr"],["接","jiē","aller chercher ; recevoir"],["部","bù","ministère, partie ; classificateur (films)"],["唯一","wéiyī","unique, seul"],["喝","hē","boire"],["穿","chuān","porter, mettre (vêtement)"],["学校","xuéxiào","école"],["相信","xiāngxìn","croire"],["呀","ya","particule (exclamation)"],["花","huā","fleur ; dépenser"],["坐","zuò","s’asseoir ; prendre (transport)"],["刚","gāng","à l’instant, juste"],["虽然","suīrán","bien que"],["原因","yuányīn","raison, cause"],["同","tóng","même ; avec"],["早","zǎo","tôt ; bonjour (matin)"],["消息","xiāoxi","nouvelle, message"],["表现","biǎoxiàn","se comporter ; performance"],["只要","zhǐyào","du moment que"],["们","men","marque du pluriel (personnes)"],["不同","bùtóng","différent"],["解决","jiějué","résoudre"],["进入","jìnrù","entrer"],["身上","shēnshang","sur soi"],["干","gàn","faire"],["认识","rènshi","connaître (quelqu’un)"],["有人","yǒurén","quelqu’un"],["睡","shuì","dormir"],["分钟","fēnzhōng","minute"],["接受","jiēshòu","accepter"],["明天","míngtiān","demain"],["其中","qízhōng","parmi eux"],["人们","rénmen","les gens"],["成功","chénggōng","réussir, succès"],["之间","zhījiān","entre"],["道","dào","route, voie ; dire"],["关于","guānyú","au sujet de"],["甚至","shènzhì","même, jusqu’à"],["之前","zhīqián","avant"],["回来","huílai","revenir"],["能够","nénggòu","être capable de"],["四","sì","quatre"],["无法","wúfǎ","ne pas pouvoir"],["块","kuài","yuan (oral) ; morceau"],["作","zuò","faire, écrire"],["拉","lā","tirer"],["完成","wánchéng","accomplir, terminer"],["外","wài","dehors, extérieur"],["对于","duìyú","quant à, concernant"],["如此","rúcǐ","ainsi, tellement"],["肯定","kěndìng","sûrement ; affirmer"],["求","qiú","demander, supplier"],["结束","jiéshù","finir, se terminer"],["帮助","bāngzhù","aider, aide"],["者","zhě","celui qui (suffixe)"],["变","biàn","changer"],["晚上","wǎnshang","soir"],["加","jiā","ajouter"],["处","chù","endroit, lieu"],["当时","dāngshí","à ce moment-là"],["努力","nǔlì","faire des efforts"],["有关","yǒuguān","concerner"],["转","zhuǎn","tourner ; transférer"],["调查","diàochá","enquête, enquêter"],["部分","bùfen","partie"],["方式","fāngshì","manière"],["美元","měiyuán","dollar américain"],["妈","mā","maman"],["球","qiú","ballon"],["谢谢","xièxie","merci"],["学","xué","apprendre"],["以前","yǐqián","avant, autrefois"],["处理","chǔlǐ","traiter, gérer"],["多少","duōshao","combien"],["第二","dì'èr","deuxième"],["妈妈","māma","maman"],["政府","zhèngfǔ","gouvernement"],["强","qiáng","fort"],["错","cuò","faux, erreur"],["能力","nénglì","capacité"],["保护","bǎohù","protéger"],["办法","bànfǎ","moyen, solution"],["少","shǎo","peu"],["其","qí","son, sa, ses (écrit)"],["另","lìng","autre"],["特别","tèbié","particulièrement, spécial"],["别的","biéde","autre"],["难","nán","difficile"],["真正","zhēnzhèng","vrai, véritable"],["曾","céng","autrefois, déjà"],["管","guǎn","s’occuper de, gérer"],["电影","diànyǐng","film"],["间","jiān","classificateur des pièces ; entre"],["支持","zhīchí","soutenir"],["哪","nǎ","quel, lequel"],["注意","zhùyì","faire attention"],["掉","diào","tomber ; perdre"],["改变","gǎibiàn","changer"],["系统","xìtǒng","système"],["跑","pǎo","courir"],["是否","shìfǒu","si, oui ou non (écrit)"],["回家","huíjiā","rentrer à la maison"],["讲","jiǎng","raconter, expliquer"],["活","huó","vivre ; vivant"],["离开","líkāi","quitter, partir"],["杀","shā","tuer"],["万","wàn","dix mille"],["昨天","zuótiān","hier"],["生","shēng","naître ; cru"],["晚","wǎn","tard"],["以及","yǐjí","ainsi que"],["片","piàn","tranche ; film ; classificateur (choses plates)"],["书","shū","livre"],["五","wǔ","cinq"],["同时","tóngshí","en même temps"],["自","zì","depuis ; soi-même"],["拍","pāi","taper ; filmer, photographier"],["以为","yǐwéi","croire (à tort)"],["控制","kòngzhì","contrôler"],["整个","zhěnggè","tout entier"],["越","yuè","de plus en plus (越…越)"],["极了","jíle","extrêmement"],["方法","fāngfǎ","méthode"],["声","shēng","son ; voix"],["组","zǔ","groupe"],["研究","yánjiū","recherche, étudier"],["保证","bǎozhèng","garantir"],["定","dìng","fixer, décider"],["先生","xiānsheng","monsieur"],["男","nán","homme, masculin"],["动","dòng","bouger"],["直接","zhíjiē","direct, directement"],["卖","mài","vendre"],["选","xuǎn","choisir"],["组织","zǔzhī","organisation, organiser"],["根本","gēnběn","fondamental ; pas du tout (négation)"],["城市","chéngshì","ville"],["句","jù","phrase ; classificateur des phrases"],["影响","yǐngxiǎng","influence ; influencer"],["永远","yǒngyuǎn","pour toujours"],["方面","fāngmiàn","aspect, côté"],["也许","yěxǔ","peut-être"],["目前","mùqián","actuellement"],["游戏","yóuxì","jeu"],["面","miàn","côté, face"],["活动","huódòng","activité"],["马","mǎ","cheval"],["比较","bǐjiào","assez, plutôt ; comparer"],["考虑","kǎolǜ","réfléchir, envisager"],["份","fèn","portion ; classificateur (documents)"],["医院","yīyuàn","hôpital"],["重","zhòng","lourd ; important"],["些","xiē","quelques"],["信息","xìnxī","information"],["最近","zuìjìn","récemment"],["嘛","ma","particule (évidence)"],["换","huàn","changer, échanger"],["狗","gǒu","chien"],["存在","cúnzài","exister"],["提供","tígōng","fournir"],["靠","kào","s’appuyer sur, compter sur"],["真的","zhēn de","vraiment"],["终于","zhōngyú","enfin"],["现场","xiànchǎng","sur place, la scène"],["子","zi","enfant ; suffixe"],["下来","xiàlai","descendre (vers ici)"],["脸","liǎn","visage"],["远","yuǎn","loin"],["个人","gèrén","individu, personnel"],["口","kǒu","bouche ; classificateur (personnes d’un foyer)"],["快乐","kuàilè","joyeux, heureux"],["除了","chúle","à part, en plus de"],["区","qū","zone, quartier"],["总是","zǒngshì","toujours"],["指","zhǐ","doigt ; désigner"],["精神","jīngshén","esprit ; en forme"],["使用","shǐyòng","utiliser"],["双","shuāng","paire"],["保持","bǎochí","garder, maintenir"],["代表","dàibiǎo","représenter, représentant"],["来自","láizì","venir de"],["突然","tūrán","soudain"],["超","chāo","dépasser ; super"],["段","duàn","segment, passage"],["里面","lǐmiàn","à l’intérieur"],["确定","quèdìng","confirmer, certain"],["学生","xuésheng","élève, étudiant"],["目标","mùbiāo","objectif"],["检查","jiǎnchá","vérifier, examen"],["中心","zhōngxīn","centre"],["首","shǒu","premier ; classificateur (chansons)"],["米","mǐ","mètre ; riz"],["二","èr","deux"],["任务","rènwu","mission, tâche"],["容易","róngyì","facile"],["儿子","érzi","fils"],["行动","xíngdòng","action, agir"],["开心","kāixīn","content"],["联系","liánxì","contacter, lien"],["合作","hézuò","coopérer"],["因此","yīncǐ","par conséquent"],["懂","dǒng","comprendre"],["卡","kǎ","carte"],["人员","rényuán","personnel"],["哈","hā","ha !"],["明白","míngbai","comprendre ; clair"],["带来","dàilái","apporter"],["按","àn","appuyer ; selon"],["及","jí","et (écrit)"],["线","xiàn","fil, ligne"],["因","yīn","à cause de"],["报告","bàogào","rapport"],["杯","bēi","verre ; classificateur (boissons)"],["办","bàn","faire, s’occuper de"],["治疗","zhìliáo","soigner, traitement"],["过来","guòlái","venir (par ici)"],["拥有","yōngyǒu","posséder"],["根据","gēnjù","selon, d’après"],["特","tè","spécial, particulièrement"],["台","tái","plateforme ; classificateur (machines)"],["算","suàn","compter ; considérer comme"],["记得","jìde","se souvenir"],["辆","liàng","classificateur des véhicules"],["获得","huòdé","obtenir"],["药","yào","médicament"],["歌","gē","chanson"],["留","liú","rester ; laisser"],["生命","shēngmìng","vie"],["法","fǎ","loi ; méthode"],["家庭","jiātíng","famille, foyer"],["明显","míngxiǎn","évident"],["交","jiāo","remettre ; se faire (des amis)"],["伤","shāng","blessure, blesser"],["套","tào","ensemble, lot ; classificateur"],["全部","quánbù","la totalité"],["刚刚","gānggāng","à l’instant"],["正常","zhèngcháng","normal"],["曾经","céngjīng","autrefois, avoir déjà"],["黑","hēi","noir ; sombre"],["另外","lìngwài","en outre, autre"],["简单","jiǎndān","simple"],["血","xuè","sang"],["半","bàn","demi, moitié"],["中国","Zhōngguó","Chine"],["身体","shēntǐ","corps ; santé"],["店","diàn","boutique, magasin"],["服务","fúwù","service ; servir"],["想到","xiǎngdào","penser à"],["行为","xíngwéi","comportement"],["局","jú","bureau, service ; partie (jeu)"],["挺","tǐng","assez, plutôt (oral)"],["好像","hǎoxiàng","on dirait que"],["克","kè","gramme"],["愿意","yuànyì","vouloir bien"],["到底","dàodǐ","finalement, au juste"],["装","zhuāng","installer ; emballer ; faire semblant"],["音乐","yīnyuè","musique"],["绝对","juéduì","absolument"],["元","yuán","yuan"],["感谢","gǎnxiè","remercier"],["哪里","nǎlǐ","où"],["坚持","jiānchí","persévérer"],["派","pài","envoyer ; clan"],["座","zuò","classificateur (bâtiments, montagnes) ; siège"],["好好","hǎohāo","bien, comme il faut"],["未","wèi","pas encore (écrit)"],["包","bāo","sac ; envelopper"],["那样","nàyàng","comme ça"],["入","rù","entrer"],["技术","jìshù","technique, technologie"],["往","wǎng","vers"],["哇","wā","waouh !"],["眼","yǎn","œil"],["楼","lóu","bâtiment, étage"],["设计","shèjì","concevoir, design"],["未来","wèilái","futur"],["感到","gǎndào","ressentir"],["利用","lìyòng","utiliser, profiter de"],["清楚","qīngchu","clair"],["照片","zhàopiàn","photo"],["停","tíng","arrêter"],["主","zhǔ","principal ; maître"],["银行","yínháng","banque"],["那里","nàli","là-bas"],["故事","gùshi","histoire, conte"],["气","qì","air ; colère"],["看来","kànlai","on dirait que"],["性","xìng","nature ; sexe ; -ité (suffixe)"],["令","lìng","faire que ; ordre"],["电视","diànshì","télévision"],["飞","fēi","voler (dans l’air)"],["介绍","jièshào","présenter"],["倒","dǎo","renverser ; tomber"],["建议","jiànyì","suggérer, conseil"],["下午","xiàwǔ","après-midi"],["出去","chūqù","sortir (vers là-bas)"],["严重","yánzhòng","grave"],["各位","gèwèi","chacun de vous, mesdames et messieurs"],["神","shén","dieu ; esprit"],["包括","bāokuò","inclure"],["酒","jiǔ","alcool, vin"],["学习","xuéxí","étudier"],["原来","yuánlái","à l’origine ; en fait"],["它们","tāmen","ils, elles (objets, animaux)"],["红","hóng","rouge"],["欢迎","huānyíng","bienvenue ; accueillir"],["约","yuē","donner rendez-vous ; environ"],["抓","zhuā","attraper"],["一般","yìbān","d’habitude ; ordinaire"],["可爱","kě'ài","mignon"],["老师","lǎoshī","professeur"],["光","guāng","lumière ; seulement"],["六","liù","six"],["边","biān","côté"],["新闻","xīnwén","actualités"],["意义","yìyì","sens, signification"],["便","biàn","alors (écrit) ; pratique"],["唱","chàng","chanter"],["大学","dàxué","université"],["眼睛","yǎnjing","yeux"],["法律","fǎlǜ","loi"],["父亲","fùqīn","père"],["做到","zuòdào","réussir à faire"],["近","jìn","proche"],["怎样","zěnyàng","comment"],["并且","bìngqiě","et, en outre"],["病","bìng","maladie"],["医生","yīshēng","médecin"],["金","jīn","or"],["名字","míngzi","nom, prénom"],["收","shōu","recevoir, encaisser"],["社会","shèhuì","société"],["她们","tāmen","elles"],["项","xiàng","classificateur (articles, projets)"],["下去","xiàqù","descendre (vers là-bas)"],["证明","zhèngmíng","prouver, preuve"],["声音","shēngyīn","son, voix"],["记者","jìzhě","journaliste"],["马上","mǎshàng","tout de suite"],["底","dǐ","fond"],["确实","quèshí","vraiment, effectivement"],["今年","jīnnián","cette année"],["力","lì","force"],["数","shù","nombre ; compter"],["变成","biànchéng","devenir"],["表示","biǎoshì","exprimer, indiquer"],["不管","bùguǎn","peu importe"],["手机","shǒujī","téléphone portable"],["受到","shòudào","recevoir, subir"],["发展","fāzhǎn","développer, développement"],["忙","máng","occupé"],["谈","tán","parler, discuter"],["十","shí","dix"],["经过","jīngguò","passer par"],["至少","zhìshǎo","au moins"],["看见","kànjiàn","voir, apercevoir"],["解释","jiěshì","expliquer"],["只能","zhǐnéng","ne pouvoir que"],["负责","fùzé","être responsable de"],["听到","tīngdào","entendre"],["首先","shǒuxiān","d’abord"],["女儿","nǚ'ér","fille (enfant)"],["交易","jiāoyì","transaction"],["说话","shuōhuà","parler"],["历史","lìshǐ","histoire"],["理解","lǐjiě","comprendre"],["报道","bàodào","reportage, rapporter"],["父母","fùmǔ","parents"],["城","chéng","ville"],["之一","zhīyī","l’un des"],["哭","kū","pleurer"],["汽车","qìchē","voiture"],["最终","zuìzhōng","finalement"],["怕","pà","avoir peur"],["安排","ānpái","organiser, arranger"],["力量","lìliang","force"],["敢","gǎn","oser"],["爸爸","bàba","papa"],["项目","xiàngmù","projet"],["造成","zàochéng","causer"],["离","lí","être éloigné de"],["梦","mèng","rêve"],["某","mǒu","un certain"],["字","zì","caractère, mot"],["漂亮","piàoliang","beau, joli"],["随","suí","suivre"],["支","zhī","classificateur (stylos, équipes) ; soutenir"],["重新","chóngxīn","de nouveau"],["提","tí","porter (à la main) ; mentionner"],["高兴","gāoxìng","content, heureux"],["度","dù","degré"],["人生","rénshēng","la vie (d’une personne)"],["会议","huìyì","réunion"],["幸福","xìngfú","heureux, bonheur"],["自然","zìrán","nature ; naturel"],["白","bái","blanc"],["单","dān","seul, simple ; liste"],["去年","qùnián","l’année dernière"],["责任","zérèn","responsabilité"],["热","rè","chaud"],["试","shì","essayer"],["感","gǎn","sentiment"],["经常","jīngcháng","souvent"],["至","zhì","jusqu’à"],["来到","láidào","arriver à"],["睡觉","shuìjiào","dormir, aller se coucher"],["电脑","diànnǎo","ordinateur"],["面前","miànqián","devant (quelqu’un)"],["非","fēi","non, ne pas être"],["失去","shīqù","perdre"],["低","dī","bas"],["节目","jiémù","émission, programme"],["不再","bùzài","ne plus"],["健康","jiànkāng","santé, en bonne santé"],["弄","nòng","faire, manipuler (oral)"],["赢","yíng","gagner"],["作用","zuòyòng","effet, rôle"],["票","piào","billet, ticket"],["死亡","sǐwáng","mort"],["西","xī","ouest"],["床","chuáng","lit"],["满","mǎn","plein"],["第","dì","ordinal (第一 : premier)"],["回到","huídào","revenir à"],["情","qíng","sentiment"],["则","zé","alors (écrit)"],["报","bào","journal ; signaler"],["差","chà","mauvais ; manquer"],["说明","shuōmíng","expliquer"],["许多","xǔduō","beaucoup de"],["人民","rénmín","le peuple"],["同样","tóngyàng","de même"],["步","bù","pas"],["家里","jiālǐ","à la maison"],["面对","miànduì","faire face à"],["事件","shìjiàn","événement, incident"],["压力","yālì","pression, stress"],["结婚","jiéhūn","se marier"],["身边","shēnbiān","à ses côtés"],["由于","yóuyú","en raison de"],["越来越","yuèláiyuè","de plus en plus"],["短","duǎn","court"],["母亲","mǔqīn","mère"],["再次","zàicì","encore une fois"],["同意","tóngyì","être d’accord"],["训练","xùnliàn","entraînement, s’entraîner"],["教","jiāo","enseigner"],["意思","yìsi","sens, signification"],["总统","zǒngtǒng","président"],["啥","shá","quoi (oral)"],["部门","bùmén","département, service"],["放弃","fàngqì","abandonner"],["意见","yìjiàn","avis"],["似乎","sìhū","il semble que"],["应","yīng","devoir (écrit)"],["据","jù","selon"],["几乎","jīhū","presque"],["过程","guòchéng","processus"],["宝贝","bǎobèi","chéri ; trésor"],["位置","wèizhi","position, place"],["即使","jíshǐ","même si"],["查","chá","chercher, vérifier"],["方","fāng","carré ; côté"],["不用","bùyòng","pas besoin de"],["读","dú","lire (à voix haute), étudier"],["尽管","jǐnguǎn","bien que"],["深","shēn","profond ; foncé"],["忘","wàng","oublier"],["清","qīng","clair, net"],["附近","fùjìn","à proximité"],["认真","rènzhēn","sérieux, consciencieux"],["各","gè","chaque"],["脚","jiǎo","pied"],["选手","xuǎnshǒu","concurrent, joueur"],["参与","cānyù","participer"],["电","diàn","électricité"],["房子","fángzi","maison"],["冷","lěng","froid"],["仍然","réngrán","toujours, encore"],["山","shān","montagne"],["显示","xiǎnshì","afficher, montrer"],["而是","érshì","mais plutôt"],["主要","zhǔyào","principal"],["秒","miǎo","seconde"],["属于","shǔyú","appartenir à"],["值得","zhíde","valoir la peine"],["人类","rénlèi","humanité"],["王","wáng","roi"],["市","shì","ville"],["手术","shǒushù","opération (chirurgie)"],["亲","qīn","proche ; embrasser"],["不少","bùshǎo","pas mal de"],["经历","jīnglì","expérience vécue"],["讨论","tǎolùn","discuter"],["超过","chāoguò","dépasser"],["仍","réng","toujours (écrit)"],["比如","bǐrú","par exemple"],["假","jiǎ","faux ; congé"],["后来","hòulái","ensuite, plus tard"],["加入","jiārù","rejoindre"],["常","cháng","souvent"],["嘴","zuǐ","bouche"],["兄弟","xiōngdì","frères"],["遇到","yùdào","rencontrer (par hasard)"],["轮","lún","tour ; roue"],["地址","dìzhǐ","adresse"],["飞机","fēijī","avion"],["自由","zìyóu","liberté, libre"],["无论","wúlùn","quel que soit"],["改","gǎi","modifier"],["紧张","jǐnzhāng","nerveux, tendu"],["就要","jiùyào","être sur le point de"],["加油","jiāyóu","courage ! ; faire le plein"],["省","shěng","province ; économiser"],["投","tóu","jeter ; investir"],["海","hǎi","mer"],["夜","yè","nuit"],["仅","jǐn","seulement"],["十分","shífēn","très"],["投票","tóupiào","voter"],["陪","péi","accompagner"],["挂","guà","accrocher ; raccrocher"],["事实","shìshí","fait, réalité"],["早上","zǎoshang","matin"],["本来","běnlái","à l’origine"],["基本","jīběn","de base"],["居然","jūrán","étonnamment"],["客户","kèhù","client"],["类","lèi","type, catégorie"],["专家","zhuānjiā","expert"],["跳","tiào","sauter"],["称","chēng","appeler, nommer"],["回答","huídá","répondre"],["年轻","niánqīng","jeune"],["分析","fēnxī","analyser"],["享受","xiǎngshòu","profiter de"],["久","jiǔ","longtemps"],["条件","tiáojiàn","condition"],["犯罪","fànzuì","crime"],["晚安","wǎn'ān","bonne nuit"],["以来","yǐlái","depuis"],["反应","fǎnyìng","réaction"],["画","huà","dessiner, peindre"],["逼","bī","forcer"],["广告","guǎnggào","publicité"],["地区","dìqū","région"],["记","jì","noter, retenir"],["关注","guānzhù","suivre, s’intéresser à"],["提出","tíchū","proposer"],["表演","biǎoyǎn","spectacle ; jouer (sur scène)"],["警察","jǐngchá","policier"],["关","guān","fermer, éteindre"],["资料","zīliào","documents, données"],["关键","guānjiàn","clé, crucial"],["哥","gē","grand frère"],["冠军","guànjūn","champion"],["价值","jiàzhí","valeur"],["运动","yùndòng","faire du sport ; sport"],["相当","xiāngdāng","assez, considérablement"],["样子","yàngzi","allure, apparence"],["困难","kùnnan","difficulté, difficile"],["爸","bà","papa"],["实现","shíxiàn","réaliser"],["专业","zhuānyè","spécialité ; professionnel"],["难道","nándào","est-ce que vraiment… ?"],["牛","niú","vache, bœuf"],["刚才","gāngcái","tout à l’heure"],["风","fēng","vent"],["猫","māo","chat"],["规定","guīdìng","règle, stipuler"],["于是","yúshì","alors, du coup"],["产生","chǎnshēng","produire, engendrer"],["通","tōng","passer, communiquer"],["对方","duìfāng","l’autre partie"],["状态","zhuàngtài","état"],["回去","huíqu","retourner"],["心理","xīnlǐ","psychologie, mental"],["办公室","bàngōngshì","bureau"],["正确","zhèngquè","correct"],["爱情","àiqíng","amour"],["群","qún","groupe, foule"],["照","zhào","selon ; éclairer"],["环境","huánjìng","environnement"],["收到","shōudào","recevoir"],["够","gòu","assez, suffire"],["德","dé","vertu ; Allemagne"],["原","yuán","original"],["正是","zhèngshì","c’est justement"],["根","gēn","racine ; classificateur (objets longs)"],["火","huǒ","feu"],["赛","sài","compétition"],["建立","jiànlì","établir"],["方向","fāngxiàng","direction"],["停下","tíngxià","s’arrêter"],["更加","gèngjiā","encore plus"],["老板","lǎobǎn","patron"],["妻子","qīzi","épouse"],["排","pái","rang ; faire la queue"],["鱼","yú","poisson"],["关心","guānxīn","se soucier de"],["集","jí","rassembler ; épisode"],["市场","shìchǎng","marché"],["必要","bìyào","nécessaire"],["抢","qiǎng","arracher, voler"],["节","jié","classificateur (cours) ; fête"],["留下","liúxià","laisser, rester"],["教育","jiàoyù","éducation"],["累","lèi","fatigué"],["日子","rìzi","jours, vie quotidienne"],["傻","shǎ","bête, idiot"],["祝","zhù","souhaiter"],["取","qǔ","prendre, retirer"],["权","quán","droit, pouvoir"],["打开","dǎkāi","ouvrir, allumer"],["危险","wēixiǎn","dangereux"],["层","céng","étage, couche"],["管理","guǎnlǐ","gérer, gestion"],["亲爱","qīn'ài","cher (affectueux)"],["乱","luàn","en désordre"],["待","dài","attendre ; rester ; traiter"],["病人","bìngrén","malade, patient"],["适合","shìhé","convenir"],["心里","xīnli","dans le cœur, intérieurement"],["肉","ròu","viande"],["正式","zhèngshì","officiel"],["腿","tuǐ","jambe"],["引起","yǐnqǐ","provoquer"],["救","jiù","sauver"],["打电话","dǎdiànhuà","téléphoner"],["恢复","huīfù","récupérer, se rétablir"],["从来","cónglái","toujours, jamais (négation)"],["休息","xiūxi","se reposer"],["共","gòng","ensemble, au total"],["棒","bàng","génial ; bâton"],["或许","huòxǔ","peut-être"],["尽","jìn","faire de son mieux ; épuiser"],["全国","quánguó","tout le pays"],["同志","tóngzhì","camarade"],["图","tú","image, carte"],["实际上","shíjìshàng","en réalité"],["达到","dádào","atteindre"],["街","jiē","rue"],["投资","tóuzī","investir"],["现实","xiànshí","réalité"],["班","bān","classe, groupe ; équipe"],["抱","bào","prendre dans ses bras"],["坏","huài","mauvais, cassé"],["利","lì","avantage, intérêt"],["一边","yìbiān","en même temps ; un côté"],["笔","bǐ","stylo"],["不断","bùduàn","sans cesse"],["律师","lǜshī","avocat"],["媒体","méitǐ","médias"],["内容","nèiróng","contenu"],["通知","tōngzhī","avertir, avis"],["上面","shàngmiàn","dessus"],["鞋","xié","chaussure"],["习惯","xíguàn","habitude ; s’habituer"],["痛","tòng","douleur, avoir mal"],["感情","gǎnqíng","sentiments"],["观众","guānzhòng","public, spectateurs"],["目的","mùdì","but"],["变化","biànhuà","changement"],["国际","guójì","international"],["美丽","měilì","beau"],["意识","yìshí","conscience, prendre conscience"],["追","zhuī","poursuivre"],["导致","dǎozhì","entraîner, causer"],["经验","jīngyàn","expérience"],["周末","zhōumò","week-end"],["集中","jízhōng","se concentrer"],["破","pò","cassé, casser"],["战争","zhànzhēng","guerre"],["推","tuī","pousser"],["理由","lǐyóu","raison"],["听说","tīngshuō","avoir entendu dire"],["刀","dāo","couteau"],["感受","gǎnshòu","ressentir"],["机构","jīgòu","organisme"],["反","fǎn","contraire ; contre"],["油","yóu","huile ; essence"],["完美","wánměi","parfait"],["直到","zhídào","jusqu’à"],["传","chuán","transmettre"],["伤害","shānghài","blesser, nuire"],["洗","xǐ","laver"],["科学","kēxué","science"],["真实","zhēnshí","vrai, réel"],["后面","hòumian","derrière"],["有的","yǒude","certains"],["喂","wèi","allô"],["心情","xīnqíng","humeur"],["错误","cuòwù","erreur"],["记录","jìlù","enregistrer, record"],["空间","kōngjiān","espace"],["冲","chōng","foncer ; rincer"],["期待","qīdài","attendre avec impatience"],["整","zhěng","entier ; tout"],["标准","biāozhǔn","norme, standard"],["职业","zhíyè","profession"],["毛","máo","dix centimes (oral) ; poil"],["精彩","jīngcǎi","génial, captivant"],["政治","zhèngzhì","politique"],["朝","cháo","vers, en direction de"],["值","zhí","valoir"],["一旦","yídàn","une fois que"]];
+const FREQ = (() => {
+  const words = FREQRAW.map((r, i) => { const w = { k: "f:" + r[0], ep: "f", zh: r[0], py: r[1], fr: nb(r[2]), ex: null, rank: i + 1, freq: true }; BYK[w.k] = w; return w; });
+  const chunks = []; for (let i = 0; i < words.length; i += 10) chunks.push(words.slice(i, i + 10));
+  return { id: "f", n: 0, freq: true, name: "1 000 mots", words, chunks };
+})();
+const GROUP = id => EPBY[id] || HBY[id] || (id === "f" ? FREQ : null);
+const cumul = n => HSK.filter(h => h.n <= n).reduce((a, h) => a + h.words.length, 0);
+
+/* ---------- Outils ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pad = n => String(n).padStart(2, "0");
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const dayNum = s => { if (!s) return -1e9; const [y, m, d] = s.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const INT = [0, 1, 2, 4, 7, 15, 30];
+
+/* ---------- État et sauvegarde ---------- */
+const LS = "ligne1-mandarin-v1";
+function fresh() { return { v: 1, xp: 0, daily: {}, streak: { n: 0, last: "" }, goal: 100, les: {}, vid: {}, defi: {}, words: {}, badges: {}, talk: 0, maxCombo: 0, perfect: 0, reviews: 0, unlockAll: false, sound: true, pinyin: true, rate: 0.85, engine: "claude", voice2: "sys", badVoices: [], tri: {}, voiceURI: "", exams: [], updatedAt: 0 }; }
+function loadLocal() { try { const s = JSON.parse(localStorage.getItem(LS)); if (s && s.v === 1) return Object.assign(fresh(), s); } catch (e) {} return fresh(); }
+let S = loadLocal();
+let DBREF = null, SYNC = "local", writing = false, dirty = false, timer = null;
+let SAMPLE = null, DESK = null, INSTALL = "unavailable";
+
+function save() {
+  S.updatedAt = Date.now();
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+  dirty = true; clearTimeout(timer); timer = setTimeout(flush, 1200);
+  updateBadge();
+}
+async function flush() {
+  if (!DBREF || writing || !dirty) return;
+  writing = true; dirty = false;
+  try { await DBREF.set(JSON.parse(JSON.stringify(S))); SYNC = "account"; }
+  catch (e) {
+    const c = e && e.code;
+    if (["invalid_argument", "quota_exceeded", "revoked", "not_granted"].includes(c)) { DBREF = null; SYNC = "local"; }
+    else dirty = true;
+  }
+  writing = false; renderSide();
+  if (dirty && DBREF) timer = setTimeout(flush, 4000);
+}
+
+/* ---------- Voix et sons ---------- */
+/* Deux moteurs : la voix Claude (nette, par défaut) et la voix du système en secours.
+   Sur Mac, les voix « gadget » (Eddy, Flo, Grandpa…) sonnent robotiques : on les écarte. */
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let VOICES = [], ZHV = null, TTS = null;
+const NOVELTY = /eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph/i;
+const GOOD = [/google/i, /premium|enhanced|neural|natural|高品质|優化|优化/i, /tingting|婷婷/i, /meijia|美佳|lili|莉莉|yaoyao|xiaoxiao|huihui|yunxi|xiaoyi|yu-shu/i];
+function vScore(v) {
+  let s = /^zh[-_]CN/i.test(v.lang) ? 50 : /^zh[-_](TW|HK)/i.test(v.lang) ? 10 : 25;
+  GOOD.forEach((r, i) => { if (r.test(v.name)) s += 40 - i * 6; });
+  if (NOVELTY.test(v.name)) s -= 300;
+  return s;
+}
+function pickVoice() {
+  try {
+    VOICES = speechSynthesis.getVoices().filter(v => /^zh/i.test(v.lang) || /chinese|普通话|中文/i.test(v.name)).sort((a, b) => vScore(b) - vScore(a));
+    const bad = v => (S.badVoices || []).includes(v.voiceURI);
+    ZHV = VOICES.find(v => v.voiceURI === S.voiceURI && !bad(v)) || VOICES.find(v => !bad(v) && !NOVELTY.test(v.name)) || VOICES.find(v => !bad(v)) || null;
+  } catch (e) {}
+}
+if (canSpeak) { pickVoice(); try { speechSynthesis.addEventListener("voiceschanged", () => { pickVoice(); if (V.name === "settings") render(); }); } catch (e) {} }
+let CLAUDE_OFF = false, CLAUDE_BROKEN = false, TTSFAILS = 0, LASTERR = "", OFF_TOLD = false;
+const useClaude = () => !!TTS && S.voice2 === "claude" && !CLAUDE_BROKEN;
+const hasVoice = () => (useClaude() && !CLAUDE_OFF) || canSpeak;
+/* Chrome peut rendre muette une phrase lancée dans la même milliseconde qu'un « cancel » :
+   on attend un instant après l'arrêt, on garde une référence à la phrase, et si rien ne démarre
+   en 1,5 s on réessaie avec la voix chinoise par défaut. */
+let UTT = null, REPORT = null;
+function sysSpeak(t) {
+  if (!canSpeak) { LASTERR = "aucune voix dans cette fenêtre"; REPORT && REPORT("Aucune voix disponible dans cette fenêtre."); return; }
+  if (!VOICES.length) pickVoice();
+  const say = (voice, retry) => {
+    const u = new SpeechSynthesisUtterance(t); UTT = u;
+    u.lang = (voice && voice.lang) || "zh-CN"; if (voice) u.voice = voice;
+    u.rate = S.rate; u.volume = 1;
+    let started = false, t0 = 0;
+    u.onstart = () => { started = true; t0 = performance.now(); LASTERR = ""; REPORT && REPORT("La voix " + (voice ? voice.name : "par défaut") + " a démarré."); };
+    u.onend = () => {
+      const ms = performance.now() - t0;
+      if (voice && started && ms < 260 && !retry) {
+        S.badVoices = (S.badVoices || []).concat([voice.voiceURI]); save();
+        LASTERR = "la voix " + voice.name + " est muette sur ce Mac, une autre a pris le relais";
+        pickVoice(); if (V.name === "settings") render();
+        if (ZHV) setTimeout(() => say(ZHV, true), 60); else setTimeout(() => say(null, true), 60);
+        return;
+      }
+      REPORT && started && REPORT("La voix " + (voice ? voice.name : "par défaut") + " a parlé pendant " + (ms / 1000).toFixed(1) + " s. Si tu n’as rien entendu, vérifie le volume du Mac.");
+    };
+    u.onerror = ev => { LASTERR = "voix du système : " + (ev.error || "erreur"); REPORT && REPORT("Erreur de la voix : " + (ev.error || "inconnue") + "."); };
+    try { speechSynthesis.speak(u); try { speechSynthesis.resume(); } catch (e) {} } catch (e) { LASTERR = "voix du système indisponible"; }
+    setTimeout(() => {
+      if (started || UTT !== u) return;
+      if (!retry) { try { speechSynthesis.cancel(); } catch (e) {} setTimeout(() => say(null, true), 80); LASTERR = "la voix " + (voice ? voice.name : "par défaut") + " n’a pas démarré, nouvel essai"; }
+      else { LASTERR = "aucune voix n’a démarré"; REPORT && REPORT("Aucune voix n’a démarré : Chrome bloque peut-être le son de cette page."); }
+    }, 1500);
+  };
+  try {
+    if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => say(ZHV, false), 80); }
+    else say(ZHV, false);
+  } catch (e) { LASTERR = "voix du système indisponible"; }
+}
+let TTS_STATE = "idle", WATCH = null;
+function claudeSay(what, plain) {
+  clearTimeout(WATCH);
+  WATCH = setTimeout(() => {
+    if (TTS_STATE === "speaking") return;
+    CLAUDE_BROKEN = true; LASTERR = "voix Claude : aucun son reçu";
+    if (TTS) TTS.stop().catch(() => {});
+    sysSpeak(plain); if (V.name === "settings") render();
+  }, 3000);
+  TTS.speak(what, { language: "zh-CN", rate: Math.max(.7, S.rate) }).then(() => { TTSFAILS = 0; LASTERR = ""; }).catch(e => {
+    clearTimeout(WATCH);
+    const c = (e && e.code) || "erreur", r = e && e.reason;
+    if (c === "stopped" && ["replaced", "stopped", "viewer_stopped", "hidden"].includes(r)) return;
+    LASTERR = "voix Claude : " + c + (r ? " (" + r + ")" : "");
+    if (c === "not_granted") { CLAUDE_OFF = true; if (!OFF_TOLD) { OFF_TOLD = true; toast("Lecture à voix haute coupée", "Réactive-la dans le menu Autorisations de l’app, ou choisis la voix du Mac dans Réglages."); } if (V.name === "settings") render(); return; }
+    if (++TTSFAILS >= 2) { CLAUDE_BROKEN = true; if (V.name === "settings") render(); }
+    sysSpeak(plain);
+  });
+}
+function speak(t) {
+  t = t.replace(/…/g, "").replace(/\s*\/\s*/g, "，");
+  if (useClaude()) { if (CLAUDE_OFF) { if (!OFF_TOLD) { OFF_TOLD = true; toast("Lecture à voix haute coupée", "Choisis la voix du Mac dans Réglages."); } return; } claudeSay(t, t); return; }
+  sysSpeak(t);
+}
+function hush() { try { if (canSpeak && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {} if (TTS && TTS.active && TTS.active()) TTS.stop().catch(() => {}); }
+$("#ttsStop").addEventListener("click", () => hush());
+let AC = null;
+function tone(ok) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime, notes = ok ? [660, 990] : [260, 200];
+    notes.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(), s = t + i * .09;
+      o.type = ok ? "triangle" : "square"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(ok ? .2 : .06, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .2);
+      o.connect(g).connect(AC.destination); o.start(s); o.stop(s + .22);
+    });
+  } catch (e) {}
+}
+
+/* ---------- Jeu : XP, niveaux, série, badges ---------- */
+const need = n => 50 * (n - 1) * n;
+const levelOf = xp => { let n = 1; while (xp >= need(n + 1)) n++; return n; };
+const learned = () => Object.keys(S.words).filter(k => BYK[k]).length;
+const dueList = () => { const t = dayNum(today()); return Object.entries(S.words).filter(([k, v]) => BYK[k] && v.due <= t).map(([k]) => BYK[k]); };
+const curStreak = () => { const d = dayNum(today()) - dayNum(S.streak.last); return d <= 1 ? S.streak.n : 0; };
+const todayXP = () => S.daily[today()] || 0;
+const lessonsDone = e => [1, 2, 3].every(k => S.les[e.id + ":" + k] != null);
+const epOpen = i => i === 0 || S.unlockAll || lessonsDone(EPS[i - 1]);
+const lesOpen = (e, k) => k === 1 || S.unlockAll || S.les[e.id + ":" + (k - 1)] != null;
+const epSteps = e => [S.les[e.id + ":1"] != null, S.les[e.id + ":2"] != null, S.les[e.id + ":3"] != null, !!S.vid[e.id], (S.defi[e.id] || 0) >= 80];
+
+const BADGES = [
+  { id: "first", g: "票", t: "Premier ticket", d: "Termine ta première leçon", ok: () => Object.keys(S.les).length >= 1 },
+  { id: "st3", g: "三", t: "Trois jours", d: "Une série de 3 jours", ok: () => S.streak.n >= 3 },
+  { id: "st7", g: "七", t: "Une semaine", d: "Une série de 7 jours", ok: () => S.streak.n >= 7 },
+  { id: "st30", g: "月", t: "Un mois", d: "Une série de 30 jours", ok: () => S.streak.n >= 30 },
+  { id: "w50", g: "词", t: "50 mots", d: "Apprends 50 mots", ok: () => learned() >= 50 },
+  { id: "w150", g: "字", t: "150 mots", d: "Apprends 150 mots", ok: () => learned() >= 150 },
+  { id: "wall", g: "全", t: "Tout le vocabulaire", d: "Apprends les " + ALL.length + " mots", ok: () => learned() >= ALL.length },
+  { id: "perfect", g: "完", t: "Sans faute", d: "Une leçon à 100 %", ok: () => S.perfect >= 1 },
+  { id: "combo15", g: "连", t: "Combo ×15", d: "15 bonnes réponses de suite", ok: () => S.maxCombo >= 15 },
+  { id: "vid5", g: "看", t: "Cinéphile", d: "Regarde 5 épisodes", ok: () => Object.keys(S.vid).length >= 5 },
+  { id: "defi", g: "胜", t: "Défi relevé", d: "Réussis un défi à 80 % ou plus", ok: () => Object.values(S.defi).some(v => v >= 80) },
+  { id: "talk10", g: "说", t: "Bavard", d: "Envoie 10 réponses à Claude", ok: () => S.talk >= 10 },
+  { id: "rev100", g: "忆", t: "Mémoire d’éléphant", d: "Fais 100 révisions", ok: () => S.reviews >= 100 },
+  { id: "xp1000", g: "千", t: "1 000 XP", d: "Gagne 1 000 XP", ok: () => S.xp >= 1000 },
+  { id: "terminus", g: "终", t: "Terminus", d: "Termine les 13 stations", ok: () => EPS.every(lessonsDone) },
+  { id: "hsk1", g: "一", t: "HSK 1 blanc réussi", d: "60 % ou plus à un examen blanc HSK 1", ok: () => (S.exams || []).some(x => x.lvl === 1 && x.pct >= 60) },
+  { id: "hsk2", g: "二", t: "HSK 2 blanc réussi", d: "60 % ou plus à un examen blanc HSK 2", ok: () => (S.exams || []).some(x => x.lvl === 2 && x.pct >= 60) },
+  { id: "hsk3", g: "三", t: "HSK 3 blanc réussi", d: "60 % ou plus à un examen blanc HSK 3", ok: () => (S.exams || []).some(x => x.lvl === 3 && x.pct >= 60) }
+];
+function checkBadges() {
+  BADGES.forEach(b => { if (!S.badges[b.id] && b.ok()) { S.badges[b.id] = today(); toast("Badge débloqué : " + b.t, b.d); } });
+}
+function addXP(n) {
+  const lv = levelOf(S.xp), d = today();
+  S.xp += n; S.daily[d] = (S.daily[d] || 0) + n;
+  const gap = dayNum(d) - dayNum(S.streak.last);
+  if (gap !== 0) { S.streak.n = gap === 1 ? S.streak.n + 1 : 1; S.streak.last = d; }
+  Object.keys(S.daily).forEach(k => { if (dayNum(d) - dayNum(k) > 60) delete S.daily[k]; });
+  const before = (S.daily[d] - n) < S.goal;
+  if (before && S.daily[d] >= S.goal) toast("Objectif du jour atteint", S.goal + " XP aujourd’hui, bravo.");
+  if (levelOf(S.xp) > lv) toast("Niveau " + levelOf(S.xp) + " atteint", "Continue comme ça.");
+  checkBadges(); save();
+}
+function toast(t, s) {
+  const el = document.createElement("div"); el.className = "toast";
+  el.innerHTML = "<b></b><span></span>"; el.firstChild.textContent = t; el.lastChild.textContent = s;
+  const box = $("#toasts"); box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), 4200);
+}
+
+/* ---------- Navigation ---------- */
+let V = { name: "map" };
+let L = null, END = null, T = null, CONFIRM = false;
+function go(name, ep) { V = { name, ep }; render(); window.scrollTo(0, 0); }
+const ICON = {
+  map: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3v18"/><circle cx="6" cy="6" r="2.4" fill="currentColor"/><circle cx="6" cy="18" r="2.4" fill="currentColor"/><path d="M11 6h9M11 12h7M11 18h9"/></svg>',
+  freq: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></svg>',
+  hsk: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  review: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>',
+  badges: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.5L17 21l-1.5-7"/></svg>',
+  settings: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>'
+};
+const FLAME = '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.3-4 2.5-5 .2 1.6.8 2.6 1.8 3C11.5 8 11 5 12 2z" fill="#f2b705"/><path d="M12 13c.8 1.5 2.2 2 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.2.8-2 2.2-4z" fill="#d8262c"/></svg>';
+const BOLT = '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#f2b705"/></svg>';
+const RING = (p) => '<svg width="30" height="30" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#2f363d" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#33d39f" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (88 * p).toFixed(1) + ' 88" transform="rotate(-90 18 18)"/></svg>';
+
+function renderSide() {
+  const lv = levelOf(S.xp), lo = need(lv), hi = need(lv + 1), p = Math.min(1, todayXP() / S.goal);
+  $("#stats").innerHTML =
+    `<div class="stat">${FLAME}<div><div class="v">${curStreak()}</div><div class="l">jour${curStreak() > 1 ? "s" : ""} de suite</div></div></div>
+     <div class="stat">${BOLT}<div style="flex:1"><div class="v">Niv. ${lv}</div><div class="l">${S.xp - lo} / ${hi - lo} XP</div><div class="meter"><i style="width:${(100 * (S.xp - lo) / (hi - lo)).toFixed(1)}%"></i></div></div></div>
+     <div class="stat">${RING(p)}<div><div class="v">${todayXP()}/${S.goal}</div><div class="l">XP aujourd’hui</div></div></div>`;
+  const due = dueList().length;
+  const items = [["map", "Parcours"], ["hsk", "HSK"], ["review", "Révision"], ["freq", "1 000 mots"], ["settings", "Réglages"]];
+  const on = V.name === "station" || V.name === "talk" ? "map" : ["hskwords", "exam", "examload", "examend"].includes(V.name) ? "hsk" : V.name === "triage" ? "freq" : V.name === "badges" ? "settings" : V.name;
+  $("#nav").innerHTML = items.map(([k, l]) => `<button class="${on === k ? "on" : ""}" data-act="go" data-v="${k}">${ICON[k]}<span>${l}</span>${k === "review" && due ? `<span class="count">${due}</span>` : ""}</button>`).join("");
+  let inst = "";
+  if (DESK && !DESK.window && INSTALL === "available") inst = `<button class="install" data-act="install">Installer l’app sur ce Mac</button>`;
+  if (DESK && !DESK.window && INSTALL === "installed" && DESK.install.open) inst = `<button class="install" data-act="openapp">Ouvrir l’app</button>`;
+  $("#foot").innerHTML = inst +
+    `<div>${SYNC === "account" ? "Progression sauvegardée sur ton compte Claude." : "Progression gardée sur cet appareil."}</div>
+     <div>App non officielle, d’après la playlist débutant de <a href="https://www.youtube.com/@ZhangkaiChinese" style="color:inherit">Zhangkai Chinese</a>.</div>`;
+}
+
+/* ---------- Vue : parcours ---------- */
+function nextStep() {
+  for (const e of EPS) {
+    const i = e.n - 1; if (!epOpen(i)) break;
+    for (const k of [1, 2, 3]) if (S.les[e.id + ":" + k] == null) return { e, k, label: "Mots " + k };
+  }
+  const e = EPS.find(x => !S.vid[x.id]) || EPS.find(x => (S.defi[x.id] || 0) < 80);
+  return e ? { e, k: 0, label: S.vid[e.id] ? "Défi" : "Vidéo" } : null;
+}
+function renderMap() {
+  const nx = nextStep(), due = dueList().length;
+  let html = `<h1 class="h1">Ligne 1, 13 stations</h1><p class="sub">Chaque station est un épisode de Zhangkai. Apprends ses mots, regarde la vidéo, relève le défi.</p>`;
+  if (due) html += `<div class="next"><div class="t"><small>Révision du jour</small><b>${due} mot${due > 1 ? "s" : ""} à revoir</b></div><button class="btn jade" data-act="review">Réviser</button></div>`;
+  if (nx) html += `<div class="next"><div class="t"><small>Prochain arrêt</small><b>EP${pad(nx.e.n)} <span class="cn">${nx.e.zh}</span> · ${nx.label}</b></div><button class="btn red" data-act="${nx.k ? "learn" : "station"}" data-ep="${nx.e.id}" data-k="${nx.k}">Continuer</button></div>`;
+  const cur = nx ? nx.e.id : null;
+  html += `<div class="map">` + EPS.map((e, i) => {
+    const open = epOpen(i), st = epSteps(e), n = st.filter(Boolean).length, done = lessonsDone(e);
+    const nextOpen = i < EPS.length - 1 && epOpen(i + 1);
+    const cls = ["stn", open ? "open" : "lock", done ? "done" : "", e.id === cur ? "cur" : ""].join(" ");
+    const rc = open ? (nextOpen || i === EPS.length - 1 ? "var(--red)" : "linear-gradient(var(--red) 50%,var(--rail-off) 50%)") : "var(--rail-off)";
+    return `<div class="${cls}"><div class="rail" style="--rc:${rc}"><span class="dot"></span></div>
+      <button class="card" data-act="station" data-ep="${e.id}" ${open ? "" : "disabled"} aria-label="Station ${e.n}, ${esc(e.fr)}">
+        <span class="epn">${pad(e.n)}</span>
+        <span class="tx"><span class="zh cn">${e.zh}</span><span class="fr">${esc(e.fr)} · ${e.words.length} mots · ${e.min} min</span><span class="segs">${st.map(x => `<i class="${x ? "on" : ""}"></i>`).join("")}</span></span>
+        <span class="tag ${open && !done ? "go" : ""}">${!open ? "Verrouillée" : n === 5 ? "Complète" : done ? n + "/5" : "En cours"}</span>
+      </button></div>`;
+  }).join("") + `</div>`;
+  $("#main").innerHTML = html;
+}
+
+/* ---------- Vue : station ---------- */
+function renderStation() {
+  const e = EPBY[V.ep], st = epSteps(e);
+  const tile = (act, k, title, small, state, done, open) =>
+    `<button class="tile ${done ? "done" : ""}" data-act="${act}" data-ep="${e.id}" data-k="${k}" ${open ? "" : "disabled"}><b>${title}</b><small>${small}</small><span class="st">${state}</span></button>`;
+  let html = `<button class="back" data-act="go" data-v="map">← Parcours</button>
+    <div class="hero"><div class="sign"><div class="k">Station ${pad(e.n)}</div><div class="zh cn">${e.zh}</div><div class="fr">${esc(e.fr)}</div></div>
+    <a class="watch" href="https://www.youtube.com/watch?v=${e.yt}" target="_blank" rel="noopener">▶ Regarder l’épisode (${e.min} min)</a></div>
+    <div class="tiles">`;
+  [1, 2, 3].forEach(k => {
+    const sc = S.les[e.id + ":" + k], ws = e.chunks[k - 1];
+    html += tile("learn", k, "Mots " + k, ws.map(w => w.zh).slice(0, 4).join(" · ") + (ws.length > 4 ? "…" : ""), sc != null ? "Fait · " + sc + " %" : lesOpen(e, k) ? "Commencer" : "Termine Mots " + (k - 1), sc != null, lesOpen(e, k));
+  });
+  html += tile("watched", 0, "Vidéo", "Regarde l’épisode, puis valide", st[3] ? "Vue" : "J’ai regardé · +20 XP", st[3], true);
+  html += tile("defi", 0, "Défi", "12 questions sur tous les mots", S.defi[e.id] != null ? "Meilleur : " + S.defi[e.id] + " %" + (S.defi[e.id] >= 80 ? "" : " · vise 80 %") : "Relever le défi", st[4], true);
+  if (SAMPLE) html += tile("talk", 0, "Conversation", "Parle en chinois avec Claude", "Discuter · +3 XP par réponse", false, true);
+  html += `</div><h2>Les ${e.words.length} mots de la station</h2><p class="note" style="margin:-6px 0 14px">Touche un mot pour l’écouter. La barre verte montre à quel point tu le maîtrises.</p><div class="words">` + e.words.map(w => {
+    const s = S.words[w.k], b = s ? s.b : 0;
+    return `<button class="word" data-act="say" data-k="${esc(w.k)}" aria-label="Écouter ${esc(w.py)}"><span class="z cn${w.zh.length > 4 ? " long" : ""}">${w.zh}</span><span class="p">${esc(w.py)}</span><span class="f">${esc(w.fr)}</span><span class="lv" title="${b ? "Maîtrise " + Math.min(b, 5) + " sur 5" : "Pas encore appris"}">${[1, 2, 3, 4, 5].map(i => `<i class="${b >= i ? "on" : ""}"></i>`).join("")}</span></button>`;
+  }).join("") + `</div>`;
+  $("#main").innerHTML = html;
+}
+
+/* ---------- Leçons ---------- */
+const typeable = w => !/[\/…]/.test(w.zh) && w.py.split(/\s+/).length <= 4;
+function distract(w, f) {
+  let d = shuffle(GROUP(w.ep).words.filter(x => x !== w && x[f] !== w[f]));
+  d = d.slice(0, 3);
+  if (d.length < 3) d = d.concat(shuffle((w.hsk ? HSK.flatMap(h => h.words) : w.freq ? FREQ.words : ALL).filter(x => x !== w && !d.includes(x) && x[f] !== w[f])).slice(0, 3 - d.length));
+  return shuffle([w, ...d]);
+}
+function mk(t, w) {
+  if (t === "cloze" && !CLOZE[w.zh]) t = "fr2zh";
+  if (t === "listen" && !hasVoice()) t = "zh2fr";
+  if (t === "type" && !typeable(w)) t = "fr2zh";
+  const ex = { t, w };
+  if (t === "zh2fr") ex.opts = distract(w, "fr");
+  if (t === "fr2zh" || t === "listen" || t === "cloze") ex.opts = distract(w, "zh");
+  if (t === "cloze") ex.s = CLOZE[w.zh];
+  return ex;
+}
+function mkMatch(ws) { const p = shuffle(ws).slice(0, 5); return { t: "match", left: shuffle(p), right: shuffle(p), gone: [], sel: null, err: null, errs: 0 }; }
+function buildLearn(e, k) {
+  const ws = e.chunks[k - 1], q = [];
+  ws.forEach(w => { q.push({ t: "intro", w }); q.push(mk("zh2fr", w)); });
+  if (ws.length >= 3) q.push(mkMatch(ws));
+  shuffle(ws).slice(0, 6).forEach((w, i) => q.push(mk(["fr2zh", "listen", "type"][i % 3], w)));
+  return q;
+}
+const mix = ws => ws.map((w, i) => mk(["zh2fr", "fr2zh", "listen", "type"][i % 4], w));
+function start(kind, e, k, q) {
+  L = { kind, e, k, q, i: 0, graded: q.filter(x => x.t !== "intro").length, correct: 0, combo: 0, maxCombo: 0, xp: 0, fb: null, typed: "" };
+  go("lesson");
+  const ex = L.q[0]; if (ex && (ex.t === "intro" || ex.t === "listen")) speak(ex.w.zh);
+}
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/v/g, "u").replace(/[^a-z]/g, "");
+function srs(w, ok) {
+  const t = dayNum(today()), s = S.words[w.k] || { b: 0, due: t };
+  if (ok) { s.b = Math.min((s.b || 0) + 1, 6); s.due = t + INT[s.b]; } else { s.b = 1; s.due = t; }
+  S.words[w.k] = s;
+}
+function answer(ok, info) {
+  const ex = L.q[L.i]; if (L.fb) return;
+  if (ok) {
+    L.combo++; L.maxCombo = Math.max(L.maxCombo, L.combo);
+    if (!ex.retry) L.correct++;
+    L.xp += 5 + (L.combo % 5 === 0 ? 3 : 0);
+  } else {
+    L.combo = 0;
+    if (ex.t !== "match") L.q.push(Object.assign(mk(ex.t === "type" || ex.t === "cloze" ? "fr2zh" : ex.t, ex.w), { retry: true }));
+    if (L.wok && ex.w) L.wok[ex.w.k] = false;
+  }
+  if (L.kind === "review" && ex.w && !ex.retry) srs(ex.w, ok);
+  L.fb = { ok, info: info ?? null }; tone(ok); renderLesson();
+  if (ex.w) { const z = ex.t === "cloze" ? ex.s.zh : ex.w.zh; if (useClaude()) speak(z); else setTimeout(() => speak(z), S.sound ? 280 : 0); }
+}
+function nextQ() {
+  L.fb = null; L.typed = ""; L.i++;
+  if (L.i >= L.q.length) return finish();
+  renderLesson();
+  const ex = L.q[L.i]; if (ex.t === "intro" || ex.t === "listen") speak(ex.w.zh);
+}
+function finish() {
+  const acc = Math.round(100 * L.correct / Math.max(1, L.graded)), t = dayNum(today());
+  let bonus = 0, title = "Leçon terminée";
+  if (L.kind === "learn") {
+    const key = L.e.id + ":" + L.k; S.les[key] = Math.max(S.les[key] || 0, acc);
+    L.e.chunks[L.k - 1].forEach(w => { if (!S.words[w.k]) S.words[w.k] = { b: 1, due: t + 1 }; });
+    bonus = 15 + (acc === 100 ? 10 : 0); if (acc === 100) S.perfect++;
+    if (L.e.hsk || L.e.freq) title = L.e.name + " · paquet " + L.k + " terminé";
+    else if (L.k === 3) title = "Station " + pad(L.e.n) + " desservie";
+  } else if (L.kind === "defi") {
+    S.defi[L.e.id] = Math.max(S.defi[L.e.id] || 0, acc);
+    bonus = acc >= 80 ? 25 : 0; if (acc === 100) S.perfect++;
+    title = acc >= 80 ? "Défi réussi" : "Défi terminé";
+  } else if (L.kind === "tri") {
+    Object.entries(L.rate).forEach(([k, r]) => {
+      const ok = L.wok[k] !== false;
+      const b = ok ? { k: 3, r: 2, x: 1 }[r] : (r === "x" ? 0 : 1);
+      S.words[k] = { b, due: t + [0, 1, 2, 4][b] };
+      const w = BYK[k]; if (w) { S.tri = S.tri || {}; S.tri[w.zh] = ok ? (r === "x" ? "r" : "k") : (r === "k" ? "r" : r); }
+    });
+    S.reviews += L.graded; bonus = 15; title = "Séance terminée";
+  } else { S.reviews += L.graded; bonus = 10; title = "Révision terminée"; }
+  S.maxCombo = Math.max(S.maxCombo, L.maxCombo);
+  END = { acc, gain: L.xp + bonus, combo: L.maxCombo, title, kind: L.kind, e: L.e, k: L.k };
+  addXP(END.gain);
+  L = null; go("end");
+}
+function renderLesson() {
+  if (!L) return go("map");
+  const ex = L.q[L.i], w = ex.w, fb = L.fb;
+  const prog = Math.round(100 * L.i / L.q.length);
+  const long = w && w.zh.length > 5 ? " long" : "";
+  const pyLine = w && S.pinyin ? `<div class="py">${esc(w.py)}</div>` : "";
+  let ask = "", body = "";
+  const optBtn = (o, j, label) => {
+    let c = "opt";
+    if (fb) { if (o === w) c += " right"; else if (fb.info === j) c += " wrong"; }
+    return `<button class="${c}" data-act="pick" data-j="${j}" ${fb ? "disabled" : ""}><span class="n">${j + 1}</span><span>${label}</span></button>`;
+  };
+  if (ex.t === "intro") {
+    ask = "Nouveau mot";
+    body = `<div class="prompt"><div class="zh cn${long}">${w.zh}</div><div class="py">${esc(w.py)}</div>
+      <button class="spk sm" data-act="speak" aria-label="Écouter le mot">${SPK}</button><div class="mean">${esc(w.fr)}</div></div>
+      ${w.ex ? `<div class="exbox"><div class="t"><small>Exemple</small><span class="cn">${esc(w.ex.zh)}</span><span class="py">${esc(w.ex.py)}</span><span class="fr">${esc(w.ex.fr)}</span></div><button class="spk" data-act="speakex" aria-label="Écouter l’exemple">${SPK}</button></div>` : ""}`;
+  } else if (ex.t === "zh2fr") {
+    ask = "Que veut dire ce mot ?";
+    body = `<div class="prompt"><div class="zh cn${long}">${w.zh}</div>${pyLine}<button class="spk sm" data-act="speak" aria-label="Écouter">${SPK}</button></div>
+      <div class="opts">${ex.opts.map((o, j) => optBtn(o, j, esc(o.fr))).join("")}</div>`;
+  } else if (ex.t === "fr2zh") {
+    ask = "Comment dit-on en chinois ?";
+    body = `<div class="prompt"><div class="fr">${esc(w.fr)}</div></div>
+      <div class="opts">${ex.opts.map((o, j) => optBtn(o, j, `<span class="cn">${o.zh}</span>${fb || S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`)).join("")}</div>`;
+  } else if (ex.t === "listen") {
+    ask = "Écoute et choisis ce que tu entends";
+    body = `<div class="prompt"><button class="spk" data-act="speak" aria-label="Réécouter">${SPK_BIG}</button>${fb ? `<div class="py" style="margin-top:12px">${esc(w.py)} · ${esc(w.fr)}</div>` : ""}</div>
+      <div class="opts">${ex.opts.map((o, j) => optBtn(o, j, `<span class="cn">${o.zh}</span>${fb ? `<small>${esc(o.py)}</small>` : ""}`)).join("")}</div>`;
+  } else if (ex.t === "type") {
+    ask = "Écris le pinyin (les tons ne sont pas obligatoires)";
+    body = `<div class="prompt"><div class="zh cn${long}">${w.zh}</div><div class="fr" style="font-size:19px;margin-top:6px">${esc(w.fr)}</div></div>
+      <form data-form="type" autocomplete="off"><input class="typein" id="typein" value="${esc(L.typed)}" placeholder="pinyin" ${fb ? "disabled" : ""} autocapitalize="off" spellcheck="false" aria-label="Pinyin"></form>
+      <div class="hint">Appuie sur Entrée pour valider. « ü » s’écrit « v » ou « u ».</div>`;
+  } else if (ex.t === "cloze") {
+    ask = "Choisis le mot qui complète la phrase";
+    const blank = esc(ex.s.zh).replace(esc(w.zh), fb ? `<u>${w.zh}</u>` : "（　　）");
+    body = `<div class="reading"><p class="cn">${blank}</p>${fb ? `<p class="xqp">${esc(ex.s.py)}</p>` : ""}<p class="note" style="margin:6px 0 0">${esc(ex.s.fr)}</p></div>
+      <div class="opts">${ex.opts.map((o, j) => optBtn(o, j, `<span class="cn">${o.zh}</span>${fb ? `<small>${esc(o.py)}</small>` : ""}`)).join("")}</div>`;
+  } else if (ex.t === "match") {
+    ask = "Associe chaque mot à sa traduction";
+    const cell = (o, side) => {
+      const gone = ex.gone.includes(o), sel = ex.sel && ex.sel.side === side && ex.sel.w === o, err = ex.err && ex.err[side] === o;
+      return `<button class="pair ${side === "l" ? "cn" : ""} ${gone ? "gone" : ""} ${sel ? "sel" : ""} ${err ? "err" : ""}" data-act="pair" data-side="${side}" data-k="${esc(o.k)}" ${gone || fb ? "disabled" : ""}>${side === "l" ? o.zh : esc(o.fr)}</button>`;
+    };
+    body = `<div class="pairs"><div class="col">${ex.left.map(o => cell(o, "l")).join("")}</div><div class="col">${ex.right.map(o => cell(o, "r")).join("")}</div></div>`;
+  }
+  let foot = "";
+  if (ex.t === "intro") foot = `<button class="btn red" data-act="next">Continuer</button>`;
+  else if (fb) {
+    const okTxt = ["Bien joué", "Exact", "Parfait", "Bravo", "Très bien"][Math.floor(Math.random() * 5)];
+    const sol = w ? `<span class="cn">${w.zh}</span> · ${esc(w.py)} · ${esc(w.fr)}` : (fb.ok ? "Toutes les paires du premier coup." : "Les paires sont trouvées, avec quelques erreurs.");
+    foot = `<div class="fb ${fb.ok ? "ok" : "no"}"><div class="t"><b>${fb.ok ? okTxt + (L.combo >= 3 ? " · combo ×" + L.combo : "") : "Pas tout à fait"}</b>${sol}</div><button class="btn ${fb.ok ? "jade" : "red"}" data-act="next" id="nextBtn">Continuer</button></div>`;
+  } else if (ex.t === "type") foot = `<button class="btn red" data-act="checktype">Valider</button>`;
+  $("#main").innerHTML = `<div class="lesson">
+    <div class="ltop"><button class="x" data-act="quit" aria-label="Quitter la leçon">×</button><div class="track"><i style="width:${prog}%"></i></div><span class="combo ${L.combo >= 2 ? "" : "off"}">×${L.combo}</span></div>
+    <p class="ask">${ask}</p>${body}<div class="lfoot">${foot}</div></div>`;
+  const ti = $("#typein"); if (ti && !fb) { ti.focus(); ti.addEventListener("input", () => { L.typed = ti.value; }); }
+  const nb2 = $("#nextBtn"); if (nb2) nb2.focus({ preventScroll: true });
+}
+const SPK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const SPK_BIG = SPK.replace('width="22" height="22"', 'width="40" height="40"');
+
+function renderEnd() {
+  const E = END; if (!E) return go("map");
+  const glyph = E.kind === "tri" ? "记" : E.kind === "defi" ? (E.acc >= 80 ? "胜" : "练") : E.kind === "review" ? "忆" : "完";
+  let next = `<button class="btn red" data-act="go" data-v="map">Retour à la ligne</button>`;
+  if (E.kind === "tri") next = `<button class="btn red" data-act="trinew">Trier 10 autres mots</button><button class="btn ghost" data-act="go" data-v="freq">Retour aux 1 000 mots</button>`;
+  else if (E.kind === "learn" && E.e.freq) next = (E.k < E.e.chunks.length ? `<button class="btn red" data-act="learn" data-ep="f" data-k="${E.k + 1}">Mots ${E.k * 10 + 1} à ${E.k * 10 + 10}</button>` : "") + `<button class="btn ghost" data-act="go" data-v="freq">Retour aux 1 000 mots</button>`;
+  else if (E.kind === "learn" && E.e.hsk) next = (E.k < E.e.chunks.length ? `<button class="btn red" data-act="learn" data-ep="${E.e.id}" data-k="${E.k + 1}">Paquet ${E.k + 1}</button>` : "") + `<button class="btn ghost" data-act="go" data-v="hsk">Retour au HSK</button>`;
+  else if (E.kind === "learn" && E.k < 3) next = `<button class="btn red" data-act="learn" data-ep="${E.e.id}" data-k="${E.k + 1}">Mots ${E.k + 1}</button><button class="btn ghost" data-act="station" data-ep="${E.e.id}">Station</button>`;
+  else if (E.kind === "learn") next = `<a class="watch" href="https://www.youtube.com/watch?v=${E.e.yt}" target="_blank" rel="noopener">▶ Regarder l’épisode</a><button class="btn ghost" data-act="station" data-ep="${E.e.id}">Station</button>`;
+  $("#main").innerHTML = `<div class="end"><div class="stamp cn">${glyph}</div><h1 class="h1">${esc(E.title)}</h1>
+    <p class="sub">${E.kind === "learn" && E.k === 3 && !E.e.hsk && !E.e.freq ? "Tu connais tous les mots de l’épisode : c’est le moment de le regarder." : E.acc === 100 ? "Sans faute." : "Les mots ratés reviendront dans tes révisions."}</p>
+    <div class="kpis"><div class="kpi"><b>+${E.gain}</b><span>XP</span></div><div class="kpi"><b>${E.acc} %</b><span>précision</span></div><div class="kpi"><b>×${E.combo}</b><span>meilleur combo</span></div></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${next}</div></div>`;
+}
+
+/* ---------- Vue : révision ---------- */
+function renderReview() {
+  const due = dueList(), lw = learned();
+  let html = `<h1 class="h1">Révision</h1><p class="sub">Les mots reviennent juste avant que tu les oublies : demain, puis dans 2, 4, 7, 15 et 30 jours.</p>`;
+  if (!lw) html += `<div class="next"><div class="t"><b>Aucun mot appris pour l’instant</b><small>Commence par Mots 1 de la station 01.</small></div><button class="btn red" data-act="learn" data-ep="ep01" data-k="1">Commencer</button></div>`;
+  else {
+    html += due.length
+      ? `<div class="next"><div class="t"><small>À revoir aujourd’hui</small><b>${due.length} mot${due.length > 1 ? "s" : ""}</b></div><button class="btn jade" data-act="review">Réviser ${Math.min(12, due.length)} mots</button></div>`
+      : `<div class="next"><div class="t"><b>Rien à revoir aujourd’hui</b><small>Tu peux quand même t’entraîner sur des mots au hasard.</small></div><button class="btn ghost" data-act="freereview">Entraînement libre</button></div>`;
+    const boxes = [1, 2, 3, 4, 5, 6].map(b => Object.entries(S.words).filter(([k, v]) => BYK[k] && v.b === b).length);
+    html += `<h2>Ta mémoire</h2><div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="kpi"><b>${lw}</b><span>mots appris</span></div><div class="kpi"><b>${boxes[0] + boxes[1]}</b><span>encore fragiles</span></div><div class="kpi"><b>${boxes[3] + boxes[4] + boxes[5]}</b><span>bien ancrés</span></div></div>`;
+  }
+  $("#main").innerHTML = html;
+}
+function renderBadges() {
+  const got = BADGES.filter(b => S.badges[b.id]).length;
+  $("#main").innerHTML = `<button class="back" data-act="go" data-v="settings">← Réglages</button><h1 class="h1">Badges</h1><p class="sub">${got} sur ${BADGES.length} débloqués.</p><div class="badges">` +
+    BADGES.map(b => `<div class="bdg ${S.badges[b.id] ? "got" : ""}"><div class="medal cn">${b.g}</div><b>${esc(b.t)}</b><small>${esc(b.d)}</small></div>`).join("") + `</div>`;
+}
+function renderSettings() {
+  const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${String(cur) === String(v) ? "on" : ""}" data-act="${act}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  $("#main").innerHTML = `<h1 class="h1">Réglages</h1><p class="sub">Tout est sauvegardé automatiquement.</p><div class="rows">
+    <div class="row"><div class="t"><b>Badges</b><small>${BADGES.filter(b => S.badges[b.id]).length} sur ${BADGES.length} débloqués : ${BADGES.filter(b => S.badges[b.id]).map(b => esc(b.t)).slice(-3).join(", ") || "aucun pour l’instant"}.</small></div><button class="btn red" data-act="go" data-v="badges">Voir mes badges</button></div>
+    <div class="row"><div class="t"><b>Objectif du jour</b><small>XP à gagner chaque jour pour remplir l’anneau.</small></div>${seg("goal", S.goal, [[50, "50"], [100, "100"], [200, "200"]])}</div>
+    <div class="row"><div class="t"><b>Pinyin dans les questions</b><small>Masque-le pour t’entraîner à lire les caractères.</small></div>${seg("pinyin", S.pinyin, [[true, "Affiché"], [false, "Masqué"]])}</div>
+    <div class="row"><div class="t"><b>Voix</b><small>Si tu n’entends rien, garde la voix du Mac et vérifie le volume. En ce moment : ${useClaude() && !CLAUDE_OFF ? "voix Claude" : canSpeak ? "voix du système" + (ZHV ? " (" + esc(ZHV.name) + ")" : " par défaut") : "aucune voix disponible dans cette fenêtre"}.${CLAUDE_BROKEN ? " La voix Claude ne répond pas ici, la voix du système prend le relais." : ""}${CLAUDE_OFF ? " La lecture à voix haute de Claude est coupée pour cette app (menu Autorisations)." : ""}${LASTERR ? " Dernier souci : " + esc(LASTERR) + "." : ""}</small></div>${TTS ? seg("engine", S.voice2, [["sys", "Voix du Mac"], ["claude", "Voix Claude"]]) : ""}<button class="btn ghost" data-act="testvoice">Tester</button><div id="voicetest" class="note" style="flex-basis:100%" aria-live="polite"></div></div>
+    ${!useClaude() ? `<div class="row"><div class="t"><b>Voix du Mac</b><small>${VOICES.length ? "La voix Google (en ligne) est la plus fiable dans Chrome. Les voix du Mac comme Tingting doivent d’abord être téléchargées : Réglages Système, Accessibilité, Contenu énoncé, Voix du système, Gérer les voix." : "Aucune voix chinoise trouvée : les exercices d’écoute sont remplacés par des questions écrites."}</small></div>${VOICES.length ? `<select data-act="voice" aria-label="Voix du système">${VOICES.map(v => `<option value="${esc(v.voiceURI)}" ${ZHV && v.voiceURI === ZHV.voiceURI ? "selected" : ""}>${esc(v.name)}${(S.badVoices || []).includes(v.voiceURI) ? " (muette ici)" : NOVELTY.test(v.name) ? " (robotique)" : /google/i.test(v.name) ? " (recommandée)" : ""}</option>`).join("")}</select>` : ""}</div>` : ""}
+    <div class="row"><div class="t"><b>Vitesse de la voix</b><small>Plus lent pour bien distinguer les tons.</small></div><input type="range" min="0.6" max="1.1" step="0.05" value="${S.rate}" data-act="rate" aria-label="Vitesse de la voix"></div>
+    <div class="row"><div class="t"><b>Sons</b><small>Petit signal pour les bonnes et mauvaises réponses.</small></div>${seg("sound", S.sound, [[true, "Activés"], [false, "Coupés"]])}</div>
+    <div class="row"><div class="t"><b>Ouvrir toutes les stations</b><small>Pour sauter les épisodes que tu connais déjà.</small></div>${seg("unlock", S.unlockAll, [[false, "Non"], [true, "Oui"]])}</div>
+    <div class="row"><div class="t"><b>Recommencer à zéro</b><small>Efface XP, série, badges et mots appris.</small></div>${CONFIRM ? `<button class="btn red" data-act="reset">Oui, tout effacer</button><button class="btn ghost" data-act="cancelreset">Annuler</button>` : `<button class="btn ghost" data-act="askreset">Effacer ma progression</button>`}</div>
+  </div>`;
+}
+
+/* ---------- Conversation avec Claude ---------- */
+function rules(e) {
+  const words = e.words.map(w => `${w.zh} (${w.py}) = ${w.fr}`).join("\n");
+  return `Tu es un partenaire de conversation en chinois mandarin pour un francophone débutant (niveau HSK 1-2) qui suit les vidéos de Zhangkai Chinese.
+Thème de l’épisode : ${e.fr} (${e.zh}).
+Vocabulaire de l’épisode à réutiliser en priorité :
+${words}
+
+Règles :
+- Écris en chinois simplifié, phrases très courtes (une ou deux phrases, 20 caractères max), avec surtout ce vocabulaire et des mots très courants.
+- Pose une seule question à la fois, sur la vie de l’apprenant et le thème, en rebondissant sur sa réponse.
+- L’apprenant répond en pinyin (souvent sans tons) ou en caractères. Comprends son intention malgré les fautes.
+- Si sa phrase contient une erreur ou n’est pas naturelle, mets la version correcte dans "correction" avec une explication très courte en français. Si elle est correcte, "correction" vaut null. N’invente pas d’erreur.
+- S’il écrit en français ou dit qu’il ne sait pas, donne-lui dans "correction" une réponse simple qu’il pourrait dire, puis continue.
+- Reste bienveillant.
+
+Réponds UNIQUEMENT avec un objet JSON :
+{"zh": "ta réplique", "py": "pinyin avec tons", "fr": "traduction française", "correction": null}
+ou avec une correction :
+{"zh": "...", "py": "...", "fr": "...", "correction": {"zh": "phrase corrigée", "py": "pinyin avec tons", "note": "explication courte en français"}}`;
+}
+function talkReset(e) { if (T && T.ctl) T.ctl.abort(); T = { ep: e.id, turns: [], msgs: [], busy: false, ctl: null, err: null, draft: "", paid: 0 }; }
+async function ask() {
+  if (!SAMPLE || !T || T.busy) return;
+  const me = T; T.busy = true; T.err = null; T.ctl = new AbortController(); renderTalk();
+  try {
+    const turns = T.turns.length > 17 ? [T.turns[0], ...T.turns.slice(-16)] : T.turns;
+    const r = await SAMPLE.json(turns, { modelTier: "quick", cache: false, signal: T.ctl.signal });
+    if (me !== T) return;
+    if (!r || typeof r.zh !== "string" || !r.zh.trim()) throw { code: "invalid_json" };
+    const rep = { zh: r.zh, py: String(r.py || ""), fr: String(r.fr || "") };
+    T.turns.push({ role: "assistant", content: JSON.stringify(rep) });
+    const last = [...T.msgs].reverse().find(m => m.who === "me");
+    if (last && !last.checked) {
+      last.checked = true; const c = r.correction;
+      if (c && typeof c === "object" && c.zh) last.fix = { zh: String(c.zh), py: String(c.py || ""), note: String(c.note || "") };
+      S.talk++; if (T.paid < 10) { T.paid++; addXP(3); } else save();
+    }
+    T.msgs.push({ who: "bot", ...rep, showFr: false });
+    T.busy = false; renderTalk(); speak(rep.zh);
+  } catch (err) {
+    if (me !== T) return;
+    T.busy = false; const c = err && err.code;
+    if (c === "cancelled") return renderTalk();
+    if (["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(c)) T.err = { text: "La conversation n’est pas disponible ici.", retry: false };
+    else if (c === "rate_limited") T.err = { text: "Trop de messages d’un coup. Attends un peu avant de renvoyer.", retry: true };
+    else T.err = { text: "La réponse n’est pas arrivée.", retry: c !== "refused" };
+    renderTalk();
+  }
+}
+function talkStart(e) { talkReset(e); T.turns.push({ role: "user", content: rules(e) + "\n\nCommence la conversation : salue-moi en une phrase courte et pose-moi ta première question." }); ask(); }
+function talkSend(txt) { txt = txt.trim(); if (!txt || !T || T.busy) return; T.msgs.push({ who: "me", text: txt, checked: false }); T.turns.push({ role: "user", content: txt }); T.draft = ""; ask(); }
+function renderTalk() {
+  if (V.name !== "talk") return;
+  const e = EPBY[V.ep];
+  if (!T || T.ep !== e.id) talkReset(e);
+  let html = `<button class="back" data-act="station" data-ep="${e.id}">← Station ${pad(e.n)}</button><h1 class="h1">Conversation · <span class="cn">${e.zh}</span></h1>`;
+  if (!SAMPLE) { $("#main").innerHTML = html + `<p class="sub">La conversation n’est disponible que dans Claude.</p>`; return; }
+  if (!T.msgs.length && !T.busy && !T.err) {
+    $("#main").innerHTML = html + `<p class="sub">Claude te pose des questions avec les mots de « ${esc(e.fr)} ». Réponds en pinyin (sans les tons, c’est permis) ou en caractères. Tu gagnes 3 XP par réponse, jusqu’à 30 XP par conversation.</p><button class="btn red" data-act="talkstart">Commencer la conversation</button>`;
+    return;
+  }
+  const b = T.msgs.map((m, i) => {
+    if (m.who === "bot") return `<div class="msg bot"><div class="z cn">${esc(m.zh)}</div>${S.pinyin || m.showPy ? `<div class="p">${esc(m.py)}</div>` : ""}${m.showFr ? `<div class="f">${esc(m.fr)}</div>` : ""}
+      <div class="r"><button class="mini" data-act="talksay" data-i="${i}">Écouter</button><button class="mini" data-act="talkfr" data-i="${i}">${m.showFr ? "Masquer" : "Traduction"}</button>${S.pinyin || m.showPy ? "" : `<button class="mini" data-act="talkpy" data-i="${i}">Pinyin</button>`}</div></div>`;
+    let h = `<div class="msg me">${esc(m.text)}</div>`;
+    if (m.fix) h += `<div class="fix"><b>Plutôt :</b> <span class="cn">${esc(m.fix.zh)}</span><br>${esc(m.fix.py)}${m.fix.note ? `<br>${esc(m.fix.note)}` : ""}</div>`;
+    else if (m.checked) h += `<div class="fix ok">Bien dit</div>`;
+    return h;
+  }).join("");
+  const status = T.busy ? `<p class="note">Claude écrit…</p>` : T.err ? `<p class="note" style="color:var(--red-ink)">${esc(T.err.text)} ${T.err.retry ? `<button class="mini" style="background:var(--red)" data-act="talkretry">Renvoyer</button>` : ""}</p>` : "";
+  $("#main").innerHTML = html + `<div class="chat">${b}</div>${status}
+    <form class="compose" data-form="talk" autocomplete="off"><input id="talkin" value="${esc(T.draft)}" placeholder="Réponds en pinyin ou en caractères" aria-label="Ta réponse"><button class="btn red" ${T.busy ? "disabled" : ""}>Envoyer</button></form>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost" data-act="talkhelp" ${T.busy ? "disabled" : ""}>Aide-moi à répondre</button><button class="btn ghost" data-act="talkstart">Nouvelle conversation</button></div>`;
+  const inp = $("#talkin"); inp.addEventListener("input", () => { T.draft = inp.value; }); if (!T.busy) inp.focus({ preventScroll: true });
+}
+
+/* ---------- HSK : niveaux, paquets de mots, examens blancs ---------- */
+function leaveTo(e) { if (!e) go(L0 || "map"); else if (e.freq) go("freq"); else if (e.hsk) go("hsk"); else go("station", e.id); }
+let L0 = null;
+const lvlLearned = h => h.words.filter(w => S.words[w.k]).length;
+const bestExam = n => (S.exams || []).filter(x => x.lvl === n).reduce((m, x) => Math.max(m, x.pct), -1);
+function renderHSK() {
+  let html = `<h1 class="h1">HSK 1, 2 et 3</h1><p class="sub">Les mots du nouveau HSK (programme 2025), par paquets de 10, puis des examens blancs. Seuil indicatif de réussite : 60 %.</p><div class="lvls">`;
+  HSK.forEach(h => {
+    const ln = lvlLearned(h), done = h.chunks.filter((c, i) => S.les[h.id + ":" + (i + 1)] != null).length;
+    const nextK = Math.min(h.chunks.length, done + 1), best = bestExam(h.n);
+    html += `<div class="lvl"><div class="lh"><span class="cn big">${["一", "二", "三"][h.n - 1]}</span><div><b>${h.name}</b><small>${h.words.length} mots${h.n > 1 ? " de plus · " + cumul(h.n) + " au total" : ""}</small></div></div>
+      <div class="meter2"><i style="width:${(100 * ln / h.words.length).toFixed(1)}%"></i></div>
+      <div class="lmeta"><span>${ln} / ${h.words.length} mots appris</span><span>${best >= 0 ? "Meilleur examen : " + best + " %" : "Pas encore d’examen"}</span></div>
+      <div class="lbtn">
+        <button class="btn red" data-act="learn" data-ep="${h.id}" data-k="${nextK}">${done >= h.chunks.length ? "Revoir le dernier paquet" : "Paquet " + nextK + " sur " + h.chunks.length}</button>
+        <button class="btn ghost" data-act="express" data-v="${h.n}">Examen express</button>
+        ${SAMPLE ? `<button class="btn jade" data-act="fullexam" data-v="${h.n}">Examen blanc complet</button>` : ""}
+        <button class="btn ghost" data-act="hskwords" data-v="${h.n}">Voir les mots</button>
+      </div></div>`;
+  });
+  html += `</div><p class="note" style="margin-top:18px">L’examen express teste le vocabulaire (écoute, lecture, pinyin) et marche partout. L’examen blanc complet est préparé par Claude à chaque fois : dialogues à écouter, phrases à trous, textes courts${SAMPLE ? "" : " ; il n’est disponible que dans Claude"}. Le niveau 3 ajoute des phrases à remettre dans l’ordre.</p>`;
+  $("#main").innerHTML = html;
+}
+function renderHSKWords() {
+  const h = HBY["h" + V.ep];
+  $("#main").innerHTML = `<button class="back" data-act="go" data-v="hsk">← HSK</button><h1 class="h1">${h.name} · ${h.words.length} mots</h1><p class="sub">Touche un mot pour l’écouter.</p>` +
+    h.chunks.map((c, i) => `<h2 style="margin-top:22px">Paquet ${i + 1} ${S.les[h.id + ":" + (i + 1)] != null ? `<span class="note">· fait</span>` : ""}</h2><div class="words">` + c.map(w => {
+      const s = S.words[w.k], b = s ? s.b : 0;
+      return `<button class="word" data-act="say" data-k="${esc(w.k)}"><span class="z cn${w.zh.length > 4 ? " long" : ""}">${w.zh}</span><span class="p">${esc(w.py)}</span><span class="f">${esc(w.fr)}</span><span class="lv">${[1, 2, 3, 4, 5].map(i => `<i class="${b >= i ? "on" : ""}"></i>`).join("")}</span></button>`;
+    }).join("") + `</div>`).join("");
+}
+
+/* Examen express : construit à partir des listes officielles, sans Claude */
+let X = null;
+function buildExpress(n) {
+  const cur = HBY["h" + n].words, prev = HSK.filter(h => h.n < n).flatMap(h => h.words);
+  const pick = k => { const a = shuffle(cur).slice(0, Math.ceil(k * (prev.length ? .7 : 1))); return shuffle(a.concat(shuffle(prev).slice(0, k - a.length))); };
+  const items = [];
+  if (hasVoice()) pick(10).forEach(w => items.push({ sec: "Écoute", k: "lw", w, opts: distract(w, "zh") }));
+  pick(10).forEach(w => items.push({ sec: "Lecture", k: "zf", w, opts: distract(w, "fr") }));
+  pick(10).forEach(w => items.push({ sec: "Lecture", k: "fz", w, opts: distract(w, "zh") }));
+  if (n >= 2) pick(12).filter(typeable).slice(0, 5).forEach(w => items.push({ sec: "Pinyin", k: "py", w }));
+  return items;
+}
+function startExam(n, kind, items) {
+  X = { lvl: n, kind, items, i: 0, ans: [], sel: null, typed: "", order: [], plays: 0, t0: Date.now() };
+  go("exam"); playItem();
+}
+
+/* Examen blanc complet : Claude rédige les questions avec le vocabulaire du niveau */
+let GEN = null;
+function vocabFor(n) { return HSK.filter(h => h.n <= n).flatMap(h => h.words.map(w => w.zh.replace(/儿$/, ""))).join("、"); }
+function promptListen(n, cnt) {
+  return `Tu rédiges la partie ÉCOUTE d’un examen blanc du HSK niveau ${n} (nouveau programme 2025) pour un francophone.
+N’utilise QUE des mots de cette liste, plus des chiffres, des noms propres très simples et les particules courantes :
+${vocabFor(n)}
+
+Écris ${cnt} questions. Chaque question : un court enregistrement (${n === 1 ? "une phrase simple, ou un mini-dialogue de 2 répliques" : "un mini-dialogue de 2 à 4 répliques entre 男 et 女"}), puis une question en chinois et 3 réponses possibles en chinois, une seule correcte et non ambiguë. Varie les sujets : heure, date, lieu, prix, personne, action, météo, raison, sentiment.
+${n < 3 ? "Ajoute le pinyin avec tons de la question et des réponses." : "Pas de pinyin."}
+Réponds UNIQUEMENT avec ce JSON :
+{"items":[{"script":[{"s":"男","t":"…"},{"s":"女","t":"…"}],"q":"问题？","q_py":"…","options":["…","…","…"],"options_py":["…","…","…"],"answer":0,"fr":"traduction de l’enregistrement et pourquoi c’est la bonne réponse, en une ou deux phrases"}]}
+Pour une phrase sans dialogue, mets "s":"".`;
+}
+function promptRead(n, cnt, wcnt) {
+  return `Tu rédiges la partie LECTURE${wcnt ? " et ÉCRITURE" : ""} d’un examen blanc du HSK niveau ${n} (nouveau programme 2025) pour un francophone.
+N’utilise QUE des mots de cette liste, plus des chiffres, des noms propres très simples et les particules courantes :
+${vocabFor(n)}
+
+LECTURE : ${cnt} questions, mélangées en trois types :
+- "trou" : une phrase avec un trou noté （　）, et 4 mots possibles, un seul correct ;
+- "reponse" : une phrase ou une question, et 3 réponses possibles, une seule naturelle ;
+- "texte" : un court texte de ${n === 1 ? "1 à 2" : n === 2 ? "2 à 3" : "3 à 5"} phrases, une question sur le texte, 3 ou 4 réponses.
+${n < 3 ? "Ajoute le pinyin avec tons du texte, de la question et des réponses." : "Pas de pinyin."}
+${wcnt ? `ÉCRITURE : ${wcnt} phrases à remettre dans l’ordre. Pour chacune, découpe une phrase correcte en 4 à 6 morceaux, DANS L’ORDRE correct, sans ponctuation, et choisis des phrases dont l’ordre naturel est unique.` : ""}
+Réponds UNIQUEMENT avec ce JSON :
+{"items":[{"type":"trou","text":"…","text_py":"…","q":"","options":["…","…","…","…"],"options_py":["…"],"answer":0,"fr":"traduction et explication courte en français"}]${wcnt ? `,"writing":[{"parts":["我","昨天","去","超市","了"],"fr":"traduction"}]` : ""}}`;
+}
+const isStr = v => typeof v === "string" && v.trim().length > 0;
+function cleanMC(it, sec, k) {
+  if (!it || !Array.isArray(it.options) || it.options.length < 2 || it.options.length > 4 || !it.options.every(isStr)) return null;
+  const a = Number(it.answer); if (!Number.isInteger(a) || a < 0 || a >= it.options.length) return null;
+  const idx = shuffle(it.options.map((_, i) => i));
+  const py = Array.isArray(it.options_py) && it.options_py.length === it.options.length ? it.options_py : null;
+  const o = { sec, k, opts: idx.map(i => String(it.options[i])), optsPy: py ? idx.map(i => String(py[i] || "")) : null, ans: idx.indexOf(a), fr: String(it.fr || ""), q: String(it.q || ""), qPy: String(it.q_py || "") };
+  if (k === "ls") { if (!Array.isArray(it.script)) return null; o.script = it.script.filter(l => l && isStr(l.t)).map(l => ({ s: String(l.s || ""), t: String(l.t) })); if (!o.script.length || !o.q) return null; }
+  else { if (!isStr(it.text)) return null; o.text = String(it.text); o.textPy = String(it.text_py || ""); o.type = String(it.type || ""); }
+  return o;
+}
+async function fullExam(n) {
+  if (!SAMPLE) return;
+  const ctl = new AbortController(); GEN = { n, ctl, err: null, t0: Date.now() }; go("examload");
+  const cnt = n === 1 ? 10 : 12, wcnt = n === 3 ? 6 : 0;
+  const tick = setInterval(() => { if (V.name === "examload" && GEN && !GEN.err) renderExamLoad(); else clearInterval(tick); }, 1000);
+  try {
+    const opt = { modelTier: "default", cache: false, signal: ctl.signal };
+    const [l, r] = await Promise.all([SAMPLE.json(promptListen(n, cnt), opt), SAMPLE.json(promptRead(n, cnt, wcnt), opt)]);
+    if (!GEN || GEN.ctl !== ctl) return;
+    const items = [];
+    (l && l.items || []).forEach(it => { const o = cleanMC(it, "Écoute", "ls"); if (o) items.push(o); });
+    (r && r.items || []).forEach(it => { const o = cleanMC(it, "Lecture", "rd"); if (o) items.push(o); });
+    (r && r.writing || []).forEach(it => { if (it && Array.isArray(it.parts) && it.parts.length >= 3 && it.parts.length <= 8 && it.parts.every(isStr)) items.push({ sec: "Écriture", k: "or", parts: it.parts.map(String), fr: String(it.fr || "") }); });
+    if (items.length < 8) throw { code: "invalid_json" };
+    clearInterval(tick); GEN = null;
+    startExam(n, "complet", items);
+  } catch (e) {
+    clearInterval(tick);
+    if (!GEN || GEN.ctl !== ctl) return;
+    const c = e && e.code;
+    GEN.err = c === "rate_limited" ? "Trop de demandes à Claude pour l’instant. Réessaie dans quelques minutes." : c === "not_granted" ? "Tu n’as pas autorisé l’app à demander à Claude." : "L’examen n’a pas pu être préparé.";
+    renderExamLoad();
+  }
+}
+function renderExamLoad() {
+  if (!GEN) return go("hsk");
+  const s = Math.round((Date.now() - GEN.t0) / 1000);
+  $("#main").innerHTML = `<div class="end"><div class="stamp cn" style="animation:none">考</div><h1 class="h1">Examen blanc HSK ${GEN.n}</h1>` +
+    (GEN.err ? `<p class="sub">${esc(GEN.err)}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-act="fullexam" data-v="${GEN.n}">Réessayer</button><button class="btn ghost" data-act="express" data-v="${GEN.n}">Faire l’examen express</button></div>`
+    : `<p class="sub">Claude rédige ton examen avec le vocabulaire du niveau… ${s} s (souvent une minute environ).</p><button class="btn ghost" data-act="cancelgen">Annuler</button>`) + `</div>`;
+}
+function playItem() {
+  const it = X && X.items[X.i]; if (!it) return;
+  X.plays++;
+  if (it.k === "lw") speak(it.w.zh);
+  if (it.k === "ls") speakScript(it.script);
+}
+function speakScript(lines) {
+  const plain = lines.map(l => l.t).join("。");
+  if (useClaude()) { if (!CLAUDE_OFF) claudeSay(lines.map(l => ({ text: l.t, voice: l.s === "女" ? "airy" : l.s === "男" ? "rounded" : "buttery", language: "zh-CN" })), plain); }
+  else sysSpeak(plain);
+}
+function itemOk(it, a) {
+  if (it.k === "py") return norm(a) === norm(it.w.py);
+  if (it.k === "or") return a.join("") === it.parts.join("");
+  if (it.k === "ls" || it.k === "rd") return a === it.ans;
+  return it.opts[a] === it.w;
+}
+function examAnswer() {
+  const it = X.items[X.i]; let a;
+  if (it.k === "py") { a = ($("#typein") || {}).value || X.typed; if (!a.trim()) return; }
+  else if (it.k === "or") { if (X.order.length !== it.parts.length) return; a = X.order.map(j => X.shuf[j]); }
+  else { if (X.sel == null) return; a = X.sel; }
+  X.ans[X.i] = { a, ok: itemOk(it, a) };
+  X.i++; X.sel = null; X.typed = ""; X.order = []; X.shuf = null; X.plays = 0;
+  if (X.i >= X.items.length) return finishExam();
+  renderExam(); playItem();
+}
+function finishExam() {
+  const ok = X.ans.filter(a => a.ok).length, tot = X.items.length, pct = Math.round(100 * ok / tot);
+  const secs = {}; X.items.forEach((it, i) => { const s = secs[it.sec] = secs[it.sec] || [0, 0]; s[1]++; if (X.ans[i].ok) s[0]++; });
+  X.res = { ok, tot, pct, secs, min: Math.round((Date.now() - X.t0) / 60000) };
+  S.exams = (S.exams || []).concat([{ lvl: X.lvl, kind: X.kind, pct, date: today() }]).slice(-30);
+  addXP(ok * (X.kind === "complet" ? 3 : 2) + (pct >= 60 ? 30 : 0));
+  go("examend");
+}
+function renderExam() {
+  if (!X) return go("hsk");
+  const it = X.items[X.i], prog = Math.round(100 * X.i / X.items.length);
+  const showPy = S.pinyin && X.lvl < 3;
+  const opt = (label, j, sub) => `<button class="opt ${X.sel === j ? "picked" : ""}" data-act="xpick" data-j="${j}"><span class="n">${j + 1}</span><span>${label}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
+  let ask = "", body = "";
+  if (it.k === "lw") { ask = "Écoute et choisis le mot entendu"; body = `<div class="prompt"><button class="spk" data-act="xplay" aria-label="Réécouter">${SPK_BIG}</button></div><div class="opts">${it.opts.map((o, j) => opt(`<span class="cn">${o.zh}</span>`, j)).join("")}</div>`; }
+  else if (it.k === "zf") { ask = "Que veut dire ce mot ?"; body = `<div class="prompt"><div class="zh cn${it.w.zh.length > 5 ? " long" : ""}">${it.w.zh}</div>${showPy ? `<div class="py">${esc(it.w.py)}</div>` : ""}</div><div class="opts">${it.opts.map((o, j) => opt(esc(o.fr), j)).join("")}</div>`; }
+  else if (it.k === "fz") { ask = "Comment dit-on en chinois ?"; body = `<div class="prompt"><div class="fr">${esc(it.w.fr)}</div></div><div class="opts">${it.opts.map((o, j) => opt(`<span class="cn">${o.zh}</span>`, j, showPy ? o.py : "")).join("")}</div>`; }
+  else if (it.k === "py") { ask = "Écris le pinyin de ce mot (sans les tons, c’est accepté)"; body = `<div class="prompt"><div class="zh cn">${it.w.zh}</div><div class="fr" style="font-size:19px;margin-top:6px">${esc(it.w.fr)}</div></div><form data-form="xtype" autocomplete="off"><input class="typein" id="typein" value="${esc(X.typed)}" placeholder="pinyin" autocapitalize="off" spellcheck="false" aria-label="Pinyin"></form>`; }
+  else if (it.k === "ls") { ask = "Écoute l’enregistrement, puis réponds à la question"; body = `<div class="prompt"><button class="spk" data-act="xplay" aria-label="Réécouter">${SPK_BIG}</button><div class="note" style="color:var(--sign-mute);margin-top:10px">Écoutes : ${X.plays}. Comme à l’examen, deux écoutes suffisent en général.</div></div>
+      <p class="xq cn">${esc(it.q)}</p>${showPy && it.qPy ? `<p class="xqp">${esc(it.qPy)}</p>` : ""}<div class="opts">${it.opts.map((o, j) => opt(`<span class="cn">${esc(o)}</span>`, j, showPy && it.optsPy ? it.optsPy[j] : "")).join("")}</div>`; }
+  else if (it.k === "rd") { ask = it.type === "trou" ? "Choisis le mot qui complète la phrase" : it.type === "reponse" ? "Choisis la réponse qui convient" : "Lis le texte et réponds"; body = `<div class="reading"><p class="cn">${esc(it.text)}</p>${showPy && it.textPy ? `<p class="xqp">${esc(it.textPy)}</p>` : ""}</div>${it.q ? `<p class="xq cn">${esc(it.q)}</p>${showPy && it.qPy ? `<p class="xqp">${esc(it.qPy)}</p>` : ""}` : ""}<div class="opts">${it.opts.map((o, j) => opt(`<span class="cn">${esc(o)}</span>`, j, showPy && it.optsPy ? it.optsPy[j] : "")).join("")}</div>`; }
+  else if (it.k === "or") {
+    if (!X.shuf) { X.shuf = shuffle(it.parts); if (X.shuf.join("") === it.parts.join("") && it.parts.length > 1) X.shuf = X.shuf.slice(1).concat(X.shuf[0]); }
+    ask = "Remets les morceaux dans l’ordre pour former une phrase";
+    body = `<div class="line cn">${X.order.length ? X.order.map((j, p) => `<button class="chip on" data-act="xunchip" data-p="${p}">${esc(X.shuf[j])}</button>`).join("") : `<span class="note">Touche les morceaux dans l’ordre.</span>`}</div>
+      <div class="chips cn">${X.shuf.map((t, j) => `<button class="chip" data-act="xchip" data-j="${j}" ${X.order.includes(j) ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`;
+  }
+  const ready = it.k === "py" ? true : it.k === "or" ? X.order.length === it.parts.length : X.sel != null;
+  $("#main").innerHTML = `<div class="lesson"><div class="ltop"><button class="x" data-act="xquit" aria-label="Abandonner l’examen">×</button><div class="track"><i style="width:${prog}%"></i></div><span class="combo" style="background:var(--panel);color:var(--ink)">${X.i + 1}/${X.items.length}</span></div>
+    <p class="ask"><span class="secl">${esc(it.sec)}</span> ${ask}</p>${body}
+    <div class="lfoot"><button class="btn red" data-act="xnext" ${ready ? "" : "disabled"}>${X.i + 1 < X.items.length ? "Question suivante" : "Terminer l’examen"}</button></div></div>`;
+  const ti = $("#typein"); if (ti) { ti.focus(); ti.addEventListener("input", () => { X.typed = ti.value; }); }
+}
+function renderExamEnd() {
+  if (!X || !X.res) return go("hsk");
+  const R = X.res, pass = R.pct >= 60;
+  const sec = Object.entries(R.secs).map(([k, v]) => `<div class="kpi"><b>${v[0]}/${v[1]}</b><span>${esc(k)}</span></div>`).join("");
+  const wrong = X.items.map((it, i) => [it, X.ans[i]]).filter(([, a]) => !a.ok).map(([it, a]) => {
+    let q = "", good = "", given = "";
+    if (it.w) { q = `<span class="cn">${it.w.zh}</span> · ${esc(it.w.py)}`; good = esc(it.w.fr); given = it.k === "py" ? esc(a.a) : it.opts[a.a] ? (it.k === "zf" ? esc(it.opts[a.a].fr) : `<span class="cn">${it.opts[a.a].zh}</span>`) : ""; }
+    else if (it.k === "or") { q = esc(it.fr); good = `<span class="cn">${esc(it.parts.join(""))}</span>`; given = `<span class="cn">${esc(a.a.join(""))}</span>`; }
+    else { q = (it.k === "ls" ? `<span class="cn">${it.script.map(l => esc((l.s ? l.s + "：" : "") + l.t)).join("<br>")}</span><br>` : `<span class="cn">${esc(it.text)}</span><br>`) + `<span class="cn">${esc(it.q)}</span>`; good = `<span class="cn">${esc(it.opts[it.ans])}</span>`; given = `<span class="cn">${esc(it.opts[a.a])}</span>`; }
+    return `<div class="rev"><small>${esc(it.sec)}</small><div>${q}</div><div class="rg">Bonne réponse : ${good}</div><div class="rb">Ta réponse : ${given}</div>${it.fr && it.k !== "or" ? `<div class="note">${esc(it.fr)}</div>` : ""}</div>`;
+  }).join("");
+  $("#main").innerHTML = `<div class="end" style="max-width:760px"><div class="stamp cn">${pass ? "过" : "练"}</div><h1 class="h1">${pass ? "Examen blanc réussi" : "Pas encore"} · HSK ${X.lvl}</h1>
+    <p class="sub">${R.ok} bonnes réponses sur ${R.tot}, soit ${R.pct} % ${pass ? "(seuil de 60 % atteint)" : "(il faut 60 %)"} · ${R.min} min · ${X.kind === "complet" ? "examen préparé par Claude" : "examen express"}</p>
+    <div class="kpis">${sec}</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-act="${X.kind === "complet" ? "fullexam" : "express"}" data-v="${X.lvl}">Refaire un examen</button><button class="btn ghost" data-act="go" data-v="hsk">Retour au HSK</button></div></div>
+    ${wrong ? `<h2 style="margin-top:30px">À revoir</h2><div class="revs">${wrong}</div>` : ""}`;
+}
+
+/* ---------- Les 1 000 mots les plus courants ---------- */
+const knownZh = () => { const z = new Set(); Object.keys(S.words).forEach(k => { const w = BYK[k]; if (w) z.add(w.zh); }); return z; };
+const IC = {
+  k: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+  r: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 12c2.2-4 4.4-4 6.6 0s4.4 4 6.6 0 3.6-3 4.8-1"/></svg>',
+  x: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+const RATE = { k: "Je le sais", r: "À revoir", x: "Je ne sais pas" };
+/* Phrases à trous écrites par Claude, gardées sur cet appareil pour les séances suivantes */
+const CLOZE = (() => { try { return JSON.parse(localStorage.getItem("ligne1-cloze") || "{}") || {}; } catch (e) { return {}; } })();
+function saveCloze() { try { localStorage.setItem("ligne1-cloze", JSON.stringify(CLOZE)); } catch (e) {} }
+async function fetchCloze(ws) {
+  ws = ws.filter(w => !CLOZE[w.zh]); if (!SAMPLE || !ws.length) return;
+  const list = ws.map(w => `${w.zh} (${w.py}) = ${w.fr}`).join("\n");
+  try {
+    const r = await SAMPLE.json(`Pour chaque mot chinois ci-dessous, écris UNE phrase courte et naturelle (6 à 14 caractères) qui contient ce mot exactement une fois, avec surtout du vocabulaire simple (HSK 1 à 3). Donne la phrase, son pinyin avec tons et sa traduction française.
+${list}
+Réponds UNIQUEMENT avec ce JSON : {"items":[{"w":"mot","zh":"phrase","py":"pinyin","fr":"traduction"}]}`, { modelTier: "quick", cache: false });
+    (r && r.items || []).forEach(it => { if (it && typeof it.w === "string" && typeof it.zh === "string" && it.zh.includes(it.w) && it.zh.length <= 40 && typeof it.fr === "string") CLOZE[it.w] = { zh: it.zh, py: String(it.py || ""), fr: String(it.fr) }; });
+    saveCloze();
+  } catch (e) {}
+}
+let TRI = null;
+const triOf = w => (S.tri || {})[w.zh];
+function nextToSort(n) {
+  const kz = knownZh();
+  return FREQ.words.filter(w => !triOf(w) && !kz.has(w.zh)).slice(0, n);
+}
+function startTri(words) {
+  if (!words.length) return;
+  TRI = { words, i: 0, rate: {}, shown: false };
+  fetchCloze(words);
+  go("triage");
+}
+function renderTriage() {
+  if (!TRI) return go("freq");
+  const w = TRI.words[TRI.i], r = TRI.rate[w.k];
+  const dots = TRI.words.map((x, i) => `<i class="${TRI.rate[x.k] ? "t" + TRI.rate[x.k] : i === TRI.i ? "cur" : ""}"></i>`).join("");
+  $("#main").innerHTML = `<div class="lesson">
+    <div class="ltop"><button class="x" data-act="triquit" aria-label="Arrêter le tri">×</button><div class="tdots">${dots}</div><span class="combo" style="background:var(--panel);color:var(--ink)">${TRI.i + 1}/${TRI.words.length}</span></div>
+    <p class="ask">Tu connais ce mot ?</p>
+    <div class="prompt tricard"><div class="zh cn${w.zh.length > 4 ? " long" : ""}">${w.zh}</div>
+      ${TRI.shown ? `<div class="py">${esc(w.py)}</div><div class="mean">${esc(w.fr)}</div><button class="spk sm" data-act="say" data-k="${esc(w.k)}" aria-label="Écouter">${SPK}</button>` : `<div class="note" style="color:var(--sign-mute);margin-top:10px">n° ${w.rank} des mots les plus courants</div>`}</div>
+    ${TRI.shown
+      ? `<div class="lfoot"><div class="fb ${r === "k" ? "ok" : "no"}"><div class="t"><b>${IC[r]} ${RATE[r]}</b>${r === "k" ? "Une vérification rapide arrivera dans la séance." : r === "r" ? "Deux exercices variés pour le remettre en tête." : "Une mini-leçon puis trois exercices pour l’apprendre."}</div>
+          ${r === "k" ? `<button class="btn ghost" data-act="trifix">En fait non</button>` : ""}<button class="btn red" data-act="trinext" id="nextBtn">${TRI.i + 1 < TRI.words.length ? "Mot suivant" : "Lancer la séance"}</button></div></div>`
+      : `<div class="rates"><button class="rate rk" data-act="rate" data-v="k">${IC.k}<span>Je le sais</span><small>1</small></button><button class="rate rr" data-act="rate" data-v="r">${IC.r}<span>À revoir</span><small>2</small></button><button class="rate rx" data-act="rate" data-v="x">${IC.x}<span>Je ne sais pas</span><small>3</small></button></div>`}
+  </div>`;
+  const nb2 = $("#nextBtn"); if (nb2) nb2.focus({ preventScroll: true });
+}
+function triRate(v) { const w = TRI.words[TRI.i]; TRI.rate[w.k] = v; TRI.shown = true; S.tri = S.tri || {}; S.tri[w.zh] = v; save(); renderTriage(); speak(w.zh); }
+function triNext() { TRI.shown = false; TRI.i++; if (TRI.i < TRI.words.length) return renderTriage(); startSession(TRI.words, TRI.rate); TRI = null; }
+/* La séance : une vérification pour ✓, deux exercices pour ∿, une mini-leçon et trois exercices pour ✕, dans un ordre imprévisible */
+function startSession(words, rate) {
+  const pick = (arr, n) => shuffle(arr).slice(0, n);
+  const seqs = words.map(w => {
+    const r = rate[w.k];
+    if (r === "k") return pick(["zh2fr", "listen", "type", "cloze"], 1).map(t => mk(t, w));
+    if (r === "r") return pick(["zh2fr", "fr2zh", "listen", "type", "cloze"], 2).map(t => mk(t, w));
+    return [{ t: "intro", w }, ...shuffle([mk(pick(["zh2fr", "listen"], 1)[0], w), mk("fr2zh", w), mk(pick(["type", "cloze"], 1)[0], w)])];
+  });
+  const q = []; let last = null;
+  while (seqs.some(x => x.length)) {
+    let cand = seqs.filter(x => x.length && x[0].w !== last);
+    if (!cand.length) cand = seqs.filter(x => x.length);
+    const sq = cand[Math.floor(Math.random() * cand.length)], ex = sq.shift();
+    q.push(ex); last = ex.w;
+  }
+  const weak = words.filter(w => rate[w.k] !== "k");
+  if (weak.length >= 4) q.splice(Math.floor(q.length * (.5 + Math.random() * .3)), 0, mkMatch(weak));
+  start("tri", null, 0, q); L0 = "freq";
+  L.rate = Object.fromEntries(words.map(w => [w.k, rate[w.k]])); L.wok = {};
+}
+function renderFreq() {
+  const kz = knownZh(), tri = S.tri || {};
+  const cnt = { k: 0, r: 0, x: 0 }; FREQ.words.forEach(w => { const r = tri[w.zh]; if (r) cnt[r]++; });
+  const known = FREQ.words.filter(w => tri[w.zh] === "k" || (!tri[w.zh] && kz.has(w.zh))).length;
+  const todo = nextToSort(1000).length, weak = FREQ.words.filter(w => tri[w.zh] === "r" || tri[w.zh] === "x");
+  $("#main").innerHTML = `<h1 class="h1">Les 1 000 mots les plus courants</h1>
+    <p class="sub">Un mot apparaît en chinois, tu dis si tu le connais. La séance qui suit s’adapte : une vérification pour ce que tu sais, des exercices variés pour ce qui est flou, une mini-leçon pour ce qui est nouveau.</p>
+    <div class="lvl" style="margin-bottom:22px"><div class="lh"><span class="cn big">千</span><div><b>${known} mots connus sur 1 000</b><small>${todo} pas encore triés</small></div></div>
+      <div class="meter2"><i style="width:${(known / 10).toFixed(1)}%"></i></div>
+      <div class="tcount"><span class="tk">${IC.k} ${cnt.k} je sais</span><span class="tr">${IC.r} ${cnt.r} à revoir</span><span class="tx">${IC.x} ${cnt.x} à apprendre</span></div>
+      <div class="lbtn"><button class="btn red" data-act="trinew" ${todo ? "" : "disabled"}>Trier 10 nouveaux mots</button>
+      ${weak.length ? `<button class="btn ghost" data-act="triweak">Retravailler mes ∿ et ✕ (${weak.length})</button>` : ""}</div></div>
+    <h2>La liste complète</h2>
+    <input class="typein" id="fsearch" placeholder="Chercher un mot (caractère, pinyin ou français)" aria-label="Chercher un mot" style="font-size:17px;margin-bottom:12px">
+    <div class="flist" id="flist">${FREQ.words.map(w => { const r = tri[w.zh] || (kz.has(w.zh) ? "k" : ""); return `<button class="frow" data-act="say" data-k="${esc(w.k)}" data-s="${esc((w.zh + " " + norm(w.py) + " " + w.fr).toLowerCase())}"><span class="rk">${w.rank}</span><span class="cn z">${w.zh}</span><span class="p">${esc(w.py)}</span><span class="f">${esc(w.fr)}</span><span class="st t${r}">${r ? IC[r] : ""}</span></button>`; }).join("")}</div>`;
+  const inp = $("#fsearch");
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase(), qn = norm(inp.value);
+    document.querySelectorAll("#flist .frow").forEach(r => { const s2 = r.dataset.s; r.hidden = !!q && !s2.includes(q) && !(qn && s2.includes(qn)); });
+  });
+}
+
+/* ---------- Rendu ---------- */
+function render() {
+  renderSide();
+  const n = V.name;
+  if (n === "map") renderMap(); else if (n === "station") renderStation(); else if (n === "lesson") renderLesson();
+  else if (n === "end") renderEnd(); else if (n === "review") renderReview(); else if (n === "badges") renderBadges();
+  else if (n === "settings") renderSettings(); else if (n === "talk") renderTalk();
+  else if (n === "freq") renderFreq(); else if (n === "triage") renderTriage();
+  else if (n === "hsk") renderHSK(); else if (n === "hskwords") renderHSKWords(); else if (n === "examload") renderExamLoad();
+  else if (n === "exam") renderExam(); else if (n === "examend") renderExamEnd();
+}
+function startReview(free) {
+  L0 = null;
+  const pool = free ? shuffle(Object.keys(S.words).filter(k => BYK[k]).map(k => BYK[k])) : shuffle(dueList());
+  if (!pool.length) return;
+  start("review", null, 0, pool.slice(0, free ? 10 : 12).map(w => mk(["zh2fr", "fr2zh", "listen", "type"][Math.floor(Math.random() * 4)], w)));
+}
+function pairPick(side, k) {
+  const ex = L.q[L.i], w = BYK[k]; ex.err = null;
+  if (!ex.sel || ex.sel.side === side) { ex.sel = { side, w }; return renderLesson(); }
+  if (ex.sel.w === w) { ex.gone.push(w); ex.sel = null; tone(true); if (canSpeak) speak(w.zh); }
+  else { ex.errs++; ex.err = side === "l" ? { l: w, r: ex.sel.w } : { l: ex.sel.w, r: w }; ex.sel = null; tone(false); }
+  if (ex.gone.length === ex.left.length) return answer(ex.errs === 0);
+  renderLesson();
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-act]"); if (!el || el.disabled) return;
+  const a = el.dataset.act, e = el.dataset.ep ? GROUP(el.dataset.ep) : null, k = +el.dataset.k || 0;
+  if (a === "go") go(el.dataset.v);
+  else if (a === "station") go("station", el.dataset.ep);
+  else if (a === "learn") { if (lesOpen(e, k)) start("learn", e, k, buildLearn(e, k)); else go("station", e.id); }
+  else if (a === "defi") start("defi", e, 0, mix(shuffle(e.words).slice(0, 12)));
+  else if (a === "watched") { if (!S.vid[e.id]) { S.vid[e.id] = today(); addXP(20); toast("Épisode " + pad(e.n) + " regardé", "+20 XP"); } render(); }
+  else if (a === "talk") go("talk", e.id);
+  else if (a === "review") startReview(false);
+  else if (a === "freereview") startReview(true);
+  else if (a === "say") { const w = BYK[el.dataset.k]; if (w) speak(w.zh); }
+  else if (a === "speak") { const ex = L && L.q[L.i]; if (ex && ex.w) speak(ex.w.zh); }
+  else if (a === "speakex") { const ex = L && L.q[L.i]; if (ex && ex.w && ex.w.ex) speak(ex.w.ex.zh); }
+  else if (a === "engine") { S.voice2 = el.dataset.v; if (S.voice2 === "claude") { CLAUDE_BROKEN = false; TTSFAILS = 0; } save(); render(); speak("你好，我们一起学习中文吧！"); }
+  else if (a === "testvoice") {
+    CLAUDE_BROKEN = false; TTSFAILS = 0; LASTERR = "";
+    const out = $("#voicetest"); if (out) out.textContent = "Test en cours…";
+    REPORT = msg => { const o = $("#voicetest"); if (o) o.textContent = msg; };
+    speak("你好，我们一起学习中文吧！");
+    setTimeout(() => { REPORT = null; }, 9000);
+  }
+  else if (a === "pick") { const ex = L.q[L.i], j = +el.dataset.j; answer(ex.opts[j] === ex.w, j); }
+  else if (a === "pair") pairPick(el.dataset.side, el.dataset.k);
+  else if (a === "checktype") checkType();
+  else if (a === "next") nextQ();
+  else if (a === "quit") { const back = L && L.e; L = null; leaveTo(back); }
+  else if (a === "goal") { S.goal = +el.dataset.v; save(); render(); }
+  else if (a === "pinyin") { S.pinyin = el.dataset.v === "true"; save(); render(); }
+  else if (a === "sound") { S.sound = el.dataset.v === "true"; save(); render(); }
+  else if (a === "unlock") { S.unlockAll = el.dataset.v === "true"; save(); render(); }
+  else if (a === "askreset") { CONFIRM = true; render(); }
+  else if (a === "cancelreset") { CONFIRM = false; render(); }
+  else if (a === "reset") { const keep = { goal: S.goal, sound: S.sound, pinyin: S.pinyin, rate: S.rate }; S = Object.assign(fresh(), keep); CONFIRM = false; save(); toast("Progression effacée", "Nouveau départ depuis la station 01."); go("map"); }
+  else if (a === "talkstart") talkStart(EPBY[V.ep]);
+  else if (a === "talkretry") ask();
+  else if (a === "talkhelp") talkSend("Je ne sais pas quoi répondre. Aide-moi avec une réponse simple.");
+  else if (a === "talksay") { const m = T.msgs[+el.dataset.i]; if (m) speak(m.zh); }
+  else if (a === "talkfr") { const m = T.msgs[+el.dataset.i]; if (m) { m.showFr = !m.showFr; renderTalk(); } }
+  else if (a === "talkpy") { const m = T.msgs[+el.dataset.i]; if (m) { m.showPy = true; renderTalk(); } }
+  else if (a === "hskwords") go("hskwords", +el.dataset.v);
+  else if (a === "trinew") startTri(nextToSort(10));
+  else if (a === "triweak") { const ws = shuffle(FREQ.words.filter(w => (S.tri || {})[w.zh] === "r" || (S.tri || {})[w.zh] === "x")).slice(0, 10); fetchCloze(ws); startSession(ws, Object.fromEntries(ws.map(w => [w.k, S.tri[w.zh]]))); }
+  else if (a === "rate") triRate(el.dataset.v);
+  else if (a === "trifix") { const w = TRI.words[TRI.i]; TRI.rate[w.k] = "x"; S.tri[w.zh] = "x"; save(); renderTriage(); }
+  else if (a === "trinext") triNext();
+  else if (a === "triquit") { const rated = TRI.words.filter(w => TRI.rate[w.k]); const rate = TRI.rate; TRI = null; if (rated.length) startSession(rated, rate); else go("freq"); }
+  else if (a === "freqquiz") { const kz = knownZh(); const pool = FREQ.words.filter(w => kz.has(w.zh)); const src = pool.length >= 15 ? pool : FREQ.words.slice(0, 100); start("review", null, 0, shuffle(src).slice(0, 15).map(w => mk(["zh2fr", "fr2zh", "listen", "type"][Math.floor(Math.random() * 4)], BYK["f:" + w.zh]))); L0 = "freq"; }
+  else if (a === "express") startExam(+el.dataset.v, "express", buildExpress(+el.dataset.v));
+  else if (a === "fullexam") fullExam(+el.dataset.v);
+  else if (a === "cancelgen") { if (GEN) GEN.ctl.abort(); GEN = null; go("hsk"); }
+  else if (a === "xplay") playItem();
+  else if (a === "xpick") { X.sel = +el.dataset.j; renderExam(); }
+  else if (a === "xchip") { X.order.push(+el.dataset.j); renderExam(); }
+  else if (a === "xunchip") { X.order.splice(+el.dataset.p, 1); renderExam(); }
+  else if (a === "xnext") examAnswer();
+  else if (a === "xquit") { X = null; go("hsk"); }
+  else if (a === "install") DESK.install.request().then(r => { if (r === "installed") INSTALL = "installed"; renderSide(); }).catch(() => {});
+  else if (a === "openapp") DESK.install.open().catch(() => {});
+});
+document.addEventListener("input", ev => { if (ev.target.dataset.act === "rate") { S.rate = +ev.target.value; save(); } });
+document.addEventListener("change", ev => {
+  if (ev.target.dataset.act === "rate") { if (TTS && TTS.setRate) TTS.setRate(Math.max(.7, S.rate)).catch(() => {}); speak("你好，欢迎！"); }
+  if (ev.target.dataset.act === "voice") { S.voiceURI = ev.target.value; S.badVoices = (S.badVoices || []).filter(u => u !== S.voiceURI); pickVoice(); save(); speak("你好，欢迎！"); }
+});
+function checkType() {
+  const ex = L && L.q[L.i]; if (!ex || ex.t !== "type" || L.fb) return;
+  const v = ($("#typein") || {}).value || ""; if (!v.trim()) return;
+  L.typed = v; answer(norm(v) === norm(ex.w.py));
+}
+document.addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (ev.target.dataset.form === "type") checkType();
+  if (ev.target.dataset.form === "xtype") examAnswer();
+  if (ev.target.dataset.form === "talk") talkSend($("#talkin").value);
+});
+document.addEventListener("keydown", ev => {
+  if (V.name === "triage" && TRI) {
+    if (!TRI.shown && /^[1-3]$/.test(ev.key)) triRate("krx"[+ev.key - 1]);
+    else if (TRI.shown && (ev.key === "Enter" || ev.key === " ") && ev.target.id !== "nextBtn") { ev.preventDefault(); triNext(); }
+    return;
+  }
+  if (V.name === "exam" && X && ev.target.tagName !== "INPUT") {
+    const it = X.items[X.i];
+    if (/^[1-4]$/.test(ev.key) && it.opts && +ev.key <= it.opts.length) { X.sel = +ev.key - 1; renderExam(); }
+    else if (ev.key === "Enter") { ev.preventDefault(); examAnswer(); }
+    return;
+  }
+  if (V.name !== "lesson" || !L) return;
+  const ex = L.q[L.i];
+  if (ev.key === "Enter" && (L.fb || ex.t === "intro") && ev.target.id !== "typein") { ev.preventDefault(); nextQ(); return; }
+  if (!L.fb && ex.opts && /^[1-4]$/.test(ev.key) && ev.target.tagName !== "INPUT") { const j = +ev.key - 1; answer(ex.opts[j] === ex.w, j); }
+  if (ev.key === "Escape") { ev.preventDefault(); const back = L.e; L = null; leaveTo(back); }
+});
+
+/* ---------- App Mac ---------- */
+function updateBadge() { if (DESK && DESK.app && DESK.app.dock) { const d = dueList().length; DESK.app.dock.setBadge(d ? String(d) : "").catch(() => {}); } }
+async function drawIcon() {
+  try { await document.fonts.load('700 120px "Noto Sans SC"'); } catch (e) {}
+  const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d");
+  const r = 56; x.fillStyle = "#d8262c"; x.beginPath(); x.moveTo(r, 0); x.arcTo(256, 0, 256, 256, r); x.arcTo(256, 256, 0, 256, r); x.arcTo(0, 256, 0, 0, r); x.arcTo(0, 0, 256, 0, r); x.fill();
+  x.fillStyle = "#15191e"; x.fillRect(0, 196, 256, 60); x.beginPath(); x.rect(0, 0, 256, 256); x.clip();
+  x.strokeStyle = "#fff"; x.lineWidth = 16; x.beginPath(); x.arc(128, 112, 74, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = "#fff"; x.font = '700 104px "Noto Sans SC","PingFang SC",sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("中", 128, 116);
+  x.fillStyle = "#f2b705"; x.fillRect(40, 220, 176, 12);
+  return c.toDataURL("image/png");
+}
+async function setupDesktop(d) {
+  if (d.window) {
+    document.documentElement.classList.add("in-app");
+    d.window.setOptions({ titleBarStyle: "hiddenInset", dragHeight: 40, width: 1120, height: 780, minWidth: 480, minHeight: 620 }).catch(() => {});
+    drawIcon().then(u => d.app.dock.setIcon(u)).catch(() => {});
+    d.Menu.setApplicationMenu([
+      { label: "Apprendre", submenu: [
+        { label: "Parcours", accelerator: "CmdOrCtrl+1", click: () => go("map") },
+        { label: "Révision", accelerator: "CmdOrCtrl+2", click: () => go("review") },
+        { label: "Badges", accelerator: "CmdOrCtrl+3", click: () => go("badges") },
+        { label: "Réglages", accelerator: "CmdOrCtrl+4", click: () => go("settings") }
+      ] },
+      { role: "editMenu" },
+      { label: "Aide", submenu: [{ label: "Chaîne Zhangkai Chinese", href: "https://www.youtube.com/@ZhangkaiChinese" }] }
+    ]).catch(() => {});
+    updateBadge();
+  } else if (d.install) {
+    INSTALL = await d.install.state().catch(() => "unavailable"); renderSide();
+  }
+}
+(async () => {
+  if (!(window.claude && typeof window.claude.use === "function")) return;
+  const use = n => window.claude.use(n).catch(() => null);
+  const [db, user, sample, desk, tts] = await Promise.all([use("db"), use("user"), use("sample"), use("desktop"), use("tts")]);
+  SAMPLE = sample; DESK = desk;
+  if (tts) {
+    const langs = tts.languages ? await tts.languages().catch(() => undefined) : undefined;
+    if (!langs || langs.some(l => /^zh/i.test(l))) {
+      TTS = tts;
+      try { tts.onState(({ state }) => { TTS_STATE = state; if (state === "speaking") clearTimeout(WATCH); $("#ttsStop").hidden = state === "idle"; }); } catch (e) {}
+      if (tts.setRate) tts.setRate(Math.max(.7, S.rate)).catch(() => {});
+    }
+  }
+  if (desk) setupDesktop(desk);
+  if (db && user) {
+    const id = await user.id().catch(() => null);
+    if (id) {
+      try {
+        const ref = db.doc("data/users/" + id + "/progress");
+        const snap = await Promise.race([ref.get(), new Promise((_, no) => setTimeout(() => no({ code: "timeout" }), 10000))]);
+        DBREF = ref; SYNC = "account";
+        const r = snap.exists ? snap.data() : null;
+        if (r && r.v === 1 && (r.updatedAt || 0) > (S.updatedAt || 0)) {
+          S = Object.assign(fresh(), JSON.parse(JSON.stringify(r)));
+          try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+        } else if (S.updatedAt && (!r || (S.updatedAt || 0) > (r.updatedAt || 0))) { dirty = true; flush(); }
+      } catch (e) {}
+    }
+  }
+  if (V.name !== "lesson") render(); else renderSide();
+})();
+
+render();
+if (location.protocol === "file:") window.__dbg = { get L() { return L; } };
+}
+</script>
+</body>
+</html>
